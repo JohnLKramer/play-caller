@@ -56,17 +56,14 @@ sequenceDiagram
     Q->>H: Final report
 ```
 
-## Where to link the skills
-Link each folder under `skills/` into your runtime's skills directory (link whole folders so `play-caller` keeps its `platforms/` and `reference/`).
-
-| Runtime | Directory |
-|---|---|
-| Claude Code (and Nimbalyst, which runs it) | `~/.claude/skills/` |
-| Codex, Copilot CLI, Gemini CLI | `~/.agents/skills/` |
-
+## Install
 ```bash
-for s in skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/"$(basename "$s")"; done
+./install.sh claude
 ```
+Symlinks each folder under `skills/` into `~/.claude/skills/` (works for Nimbalyst too, since it runs Claude Code). Whole folders are linked so `play-caller` keeps its `platforms/` and `reference/`. Re-running is safe: links that already point here are skipped. If a name is taken by something else, the script stops with an error and changes nothing further.
+
+Claude is the only harness the script supports today. For others, link the folders by hand: Codex, Copilot CLI and Gemini CLI read `~/.agents/skills/`.
+
 Per-project instead of global: link into the project's `.claude/skills/` (here `.claude` is a symlink to `.agents`).
 
 ## Glossary

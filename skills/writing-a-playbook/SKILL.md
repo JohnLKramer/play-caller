@@ -18,7 +18,7 @@ Depends:    hard: B-01b   soft: B-05 (shares game-ui.js)
 Touches:    files a player may edit; small additive edits elsewhere are fine if recorded
 Mode:       batch | interactive   (craft plays only)
 ```
-- **audit:** read-only; report. **build:** requirements settled; tests alongside logic. **brainstorm:** any open look-and-feel or rule decision; candidates built in the real product behind a flag, human picks, then build. **craft:** taste with no measurable check (see `play-caller` models-and-modes). **external:** work in another repo; never given to a player, the human takes it there.
+- **audit:** read-only; report. **build:** requirements settled; tests alongside logic. **brainstorm:** any open look-and-feel or rule decision; candidates built in the real product behind a flag, human picks, then build. **craft:** taste with no measurable check (see `skills/play-caller/reference/models-and-modes.md`). **external:** work in another repo; never given to a player, the human takes it there.
 - Hard = cannot start. Soft = can start in parallel, rebases and finishes after.
 - Anything with an open look decision is a brainstorm, never an unattended build.
 
