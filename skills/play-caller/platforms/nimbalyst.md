@@ -7,7 +7,7 @@ Maps Play Caller's abstract operations to Nimbalyst tools. Several are deferred:
 | SPAWN_PLAYER | `spawn_session` (the `/launch-new-session` skill). Set `isolated: true`, `reporting: "none"` (fire and forget) or `"final"` (notifies on finish, error or needs-input; the worker nests under the QB session), `useWorktree: true` for any play that edits files, a short title `<ID> <name>`, and the model and `effortLevel` explicitly. |
 | MESSAGE_PLAYER | `send_prompt` |
 | CHECK_PLAYER | `get_session_status`, `get_session_summary`, `list_spawned_sessions` |
-| SET_MY_PHASE | `update_session_meta` (no id; for your own chat). `update_session_board` changes *another* session and needs its id. |
+| SET_MY_PHASE | `update_session_meta` (no id; for your own chat). `update_session_board` changes *another* session and needs its id. A player sets `phase: "complete"` after landing (the human's "land it" is the approval). The QB checks each landed play's session with `get_session_status` and sets `complete` through `update_session_board` if the player did not. |
 | ASK_HUMAN | `PromptForUserInput` or `AskUserQuestion` in the chat. Images first, then the one-line ask with full `file://` URLs. |
 | NOTIFY_HUMAN | `notify_user`. Suppressed with `skippedReason: app_focused` when the app is in front: never the only channel for a question. |
 | WAKE_LATER | `ScheduleWakeup` (dynamic `/loop`) or `schedule_wakeup`. |
