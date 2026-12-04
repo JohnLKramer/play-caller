@@ -22,7 +22,7 @@ Keep a markdown report with evidence (screenshots, measurements, test output) an
 
 ## Huddle (when you need the human)
 1. Put the question **in chat** (structured prompt): images first, then one line with your recommended default and full `file://` URLs. End with "Or give me different instructions." Batch all open questions into one prompt.
-2. Set your own phase to waiting/validating and send a notification as a *second* channel. A notification alone is not asking: it can be suppressed when the app is focused.
+2. Set your own phase to validating (waiting on the human) and send a notification as a *second* channel. A notification alone is not asking: it can be suppressed when the app is focused.
 3. Then stop. Do not carry on with your default and "treat it as decided".
 Do not stop for anything the dial lets you decide.
 
@@ -36,6 +36,7 @@ Do not stop for anything the dial lets you decide.
 ## Finish
 - Open a PR with evidence; later feedback goes to the same PR. **Do not merge** until the human says "land it" for this PR.
 - On "land it": rebase on main, fix conflicts or defects, re-test, merge, update status, write the assessment.
+- **Board status:** your last action after the merge is to set your own chat's phase to `complete`; a landed play must never stay on the board as open work. Move through planning, implementing and validating as you go when cheap, but the `complete` after landing is the one that matters. If the play ends any other way (parked, abandoned, handed back), set the phase that says so rather than leaving it at implementing.
 - End with a short summary: what exists, absolute links, what you decided alone, what is open.
 - **Process assessment** `<ID>-process.md`: timeline, what worked, what didn't, concrete improvements, what you were unsure how to do, model and cost. Be candid; cite moments.
 

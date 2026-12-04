@@ -3,6 +3,8 @@
 **Status: guesses from epic 1; only the Sonnet build was verified.** Record model and token cost per play in each player's process assessment, then decide from numbers.
 
 ## Model
+The human's cost preference (recorded in the playbook) overrides everything below: on `save tokens`, use the mid model for every play, including craft and visual ones, and say in the brief that taste is traded for cost. Each play's `Weight` sets how much effort to give it.
+
 Never use the most expensive tier unless the human asks. Set the model explicitly on every spawn.
 - **Strongest model** where the player's taste or judgment is the deliverable and no options step follows (zone maps, ranking concerns, look decisions).
 - **Mid model** where the human picks among options, or the work is measuring, research, logic with tests, copy, audit synthesis, a rebase or merge ("land it"), and the QB itself.

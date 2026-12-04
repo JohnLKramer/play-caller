@@ -24,7 +24,7 @@ Facts at HEAD:   <2-3 quoted lines per fact the play relies on, with the date ch
 Verification:    <shared tools by path ("extend, don't copy"), shapes/targets, how many runs>
 Cycle:           <which of brainstorm/spec/plan this type skips>
 Branch/PR:       <branch name pattern, where the PR goes, report path>
-Model:           <set explicitly on spawn>
+Model:           <set explicitly on spawn; from the playbook's cost preference and the play's Weight>
 Land it:         When the human says "land it": rebase on main, fix conflicts or defects, merge, update status, write your process assessment. Not before.
 ```
 
