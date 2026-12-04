@@ -1,0 +1,21 @@
+# Platform adapter: Nimbalyst
+
+Maps Play Caller's abstract operations to Nimbalyst tools. Several are deferred: load them with ToolSearch (`select:<name>`) before calling.
+
+| Operation | Nimbalyst |
+|---|---|
+| SPAWN_PLAYER | `spawn_session` (the `/launch-new-session` skill). Set `isolated: true`, `reporting: "none"` (fire and forget) or `"final"` (notifies on finish, error or needs-input; the worker nests under the QB session), `useWorktree: true` for any play that edits files, a short title `<ID> <name>`, and the model and `effortLevel` explicitly. |
+| MESSAGE_PLAYER | `send_prompt` |
+| CHECK_PLAYER | `get_session_status`, `get_session_summary`, `list_spawned_sessions` |
+| SET_MY_PHASE | `update_session_meta` (no id; for your own chat). `update_session_board` changes *another* session and needs its id. |
+| ASK_HUMAN | `PromptForUserInput` or `AskUserQuestion` in the chat. Images first, then the one-line ask with full `file://` URLs. |
+| NOTIFY_HUMAN | `notify_user`. Suppressed with `skippedReason: app_focused` when the app is in front: never the only channel for a question. |
+| WAKE_LATER | `ScheduleWakeup` (dynamic `/loop`) or `schedule_wakeup`. |
+| READ_USAGE | **Unverified.** No on-demand usage tool found. In epic 1 agents were *told*: a notice appeared at about 75% ("usage hit 75%") and an auto-pause plugin fired at 90 to 92% of the 5-hour budget, naming a handoff path. Treat those notices as the signal. If one is in your context, trust it; if you know another source (a tool, a status line, a file), record it here. Otherwise count running chats and model mix and ask the human. |
+
+## Known friction (from epic 1)
+- Nimbalyst creates worktrees under `<repo>_worktrees/<name>` on `worktree/*` branches, not in a repo-chosen folder. Players branch `<type>/<ID>-<name>` inside them and never push `worktree/*`. Say who removes the worktree after merge.
+- Usage auto-pause hit 3 of 8 plays mid-run. Put any pending question in chat before stopping.
+- Players cannot see images shown with `display_to_user`; they must `Read` the files.
+- zsh gotchas: quote `"${C}:refs/..."`, `sed -i ''` differs, no `timeout`; run long jobs in the background; use absolute paths.
+- The brainstorming skill expects spec then plan. A look play that builds candidates in the real UI behind a query flag, user picks, then builds, should say so in the brief.

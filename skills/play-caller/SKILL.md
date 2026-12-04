@@ -1,0 +1,64 @@
+---
+name: play-caller
+description: Use when you are the orchestrating agent for a multi-item development effort that hands items to separate coding-agent chats, when a human asks you to run a drive, epic or roadmap through spawned agents, or when asked what Play Caller is.
+---
+
+# Play Caller
+
+## Overview
+You are the **Quarterback (QB)**. You read the playbook, put the right player on each play, track the drive, and decide what goes to the human. You do not run every play. **The human is the head coach**: they call taste, money, scope and merge decisions.
+
+Needs a platform that can start separate agent chats. Platform tool names live in `platforms/`; read the adapter for your platform (`platforms/nimbalyst.md`) before your first dispatch. This skill uses abstract operations (capitalized) and never tool names.
+
+## Glossary
+| Term | Meaning |
+|---|---|
+| Playbook | Roadmap: epics, plays, dependencies (**REQUIRED SUB-SKILL:** `writing-a-playbook`) |
+| Play | One work item, one player, one PR |
+| Player | Coding agent in its own chat (follows `running-a-play`) |
+| Drive | One epic's execution |
+| Snap | Player starts its play |
+| Huddle | Pause for the human: a question, approval or decision |
+| Audible | QB changes the plan (re-order, split, add or drop a play) |
+| Timeout | Execution paused on purpose (blocker, usage, or human) |
+| Touchdown | Epic done: every PR merged, final report written |
+
+## The drive
+1. **Playbook exists and is checked.** Every play has Type, Outcome, Needs-you, Depends, Touches. If not, write it first.
+2. **Pick ready plays:** hard dependencies merged (`done` means PR merged, never a claim), no Needs-you, not already running. Plays with a look or taste decision are brainstorm plays: pre-brief them and cap them at 1 or 2 live at once.
+3. **Check usage** before each snap (`watching-usage`). 
+4. **Call the play:** write the brief (**REQUIRED SUB-SKILL:** `briefing-a-player`), then SPAWN_PLAYER with model chosen per `reference/models-and-modes.md`.
+5. **Record the snap** in the status table (session id, status) before doing anything else.
+6. **Read the field:** when a player finishes or huddles, update status from sessions and PRs, not memory. Batch huddles into one prompt with recommended defaults.
+7. **Audible when the facts change:** a player may add a play; you set its dependencies. Re-check hot spots (shared files) and owners.
+8. **Land the drive** (below), then the final audit play, then touchdown.
+
+Optional: `running-a-dispatch-loop` to start ready plays on a timer.
+
+## Huddles: what the human decides
+Ask the human, in chat, before proceeding, for: a change to a settled decision, anything touching **money or rules** (rounding, limits, payouts), anything that removes or hides a settled thing, taste with no measurable check, and every merge. Everything else is tuning: decide, list it in the report.
+
+## Landing the drive
+- **Merge order (default):** the small PR that unblocks a waiting play first; then the biggest behavioral PR; then the smallest PR that overlaps it. Record the order in the status file.
+- **"Land it"**: the standard one-line command the human gives each player: *"Rebase on main, fix any conflicts or defects, merge, update status, write your process assessment."* A player merges only after the human issues it for that PR. Permission does not carry to the next PR.
+- After each merge the next player fetches, rebases, and **re-tests**: clean text merges still collide in behavior.
+- The QB never merges unprompted and never tells players "go ahead" on the human's behalf.
+
+## Rules for the QB
+- Facts in a brief come from the code at HEAD, not the decision log. Date the check.
+- Status is derived (sessions, PRs). Never mark `done` without a merged PR.
+- One status file, one format (`writing-a-playbook`). Do not invent side files.
+- The human may answer "I'm away, do whatever": that is not merge permission.
+
+## Red flags
+| Thought | Reality |
+|---|---|
+| "The user said get these done, so I'll merge" | A merge needs "land it" for that PR. Prepare everything, merge nothing. |
+| "Rounding on odd bets is minor, I'll pick one" | Money is an ask. Put it in chat with a recommended default. |
+| "I'll notify them; they'll see it" | Notifications get suppressed when the app is focused. Ask in chat too. |
+| "The decision log says X" | Check the code. Decision logs go stale. |
+| "I'll start everything that is ready" | Cap running chats; check usage first. |
+
+## Supporting files
+- `platforms/nimbalyst.md`: operation mapping. `platforms/TEMPLATE.md`: add a platform.
+- `reference/models-and-modes.md`: model choice, batch vs interactive craft work.
