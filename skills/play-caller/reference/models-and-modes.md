@@ -1,14 +1,26 @@
 # Models and modes
 
-**Status: guesses from epic 1; only the Sonnet build was verified.** Record model and token cost per play in each player's process assessment, then decide from numbers.
+**Status: guesses from epic 1; only the Sonnet build was verified.** A player chat on Nimbalyst can spawn subagents (confirmed by the human). The thresholds below are untested. Record model and token cost per play in each player's process assessment, then decide from numbers.
 
 ## Model
-The human's cost preference (recorded in the playbook) overrides everything below: on `save tokens`, use the mid model for every play, including craft and visual ones, and say in the brief that taste is traded for cost. Each play's `Weight` sets how much effort to give it.
+**Default: a mid-model session (Sonnet).** It handles most plays well: measuring, research, logic with tests, copy, audit synthesis, a rebase or merge ("land it"), and the QB itself. Upgrade to the strongest model (Opus) only when a trigger below fires. Never go above Opus unless the human asks. Set the model explicitly on every spawn.
 
-Never use the most expensive tier unless the human asks. Set the model explicitly on every spawn.
-- **Strongest model** where the player's taste or judgment is the deliverable and no options step follows (zone maps, ranking concerns, look decisions).
-- **Mid model** where the human picks among options, or the work is measuring, research, logic with tests, copy, audit synthesis, a rebase or merge ("land it"), and the QB itself.
-- Split a borderline play: mechanical part on mid, taste part on strongest. Idea: mid builds, then one short strongest pass reviews screenshots only.
+### Upgrade triggers (any one)
+1. **Visual or taste work with no options step after it:** look decisions, layout, sprites, colors, zone maps, anything judged by eye. Mid is weak here, and rework costs more than the upgrade.
+2. **Hard to get right, hard to catch later:** ambiguous requirements, subtle cross-file design, or logic where a wrong answer still passes the tests.
+3. **Mid already failed it once:** if a play needed rework on mid, run the retry on the strongest model.
+
+`Weight` (`light | standard | heavy`) sets how much effort to give a play, not which model. A heavy play with no trigger stays on mid. A play's own `Model:` line, when it has one, is an earlier decision by the human or QB and wins over the triggers.
+
+### Pick the shape by how much of the play needs the upgrade
+- **A few spots (roughly under half) that can be handed off cleanly:** run a mid session. It delegates each hard spot to a strongest-model subagent with a short brief, then integrates the result.
+- **Most of the play, or spots too tangled to hand off:** start a native strongest-model session. Handing off tangled work costs more context than it saves.
+- **No trigger:** a mid session with no delegation.
+
+State the choice and the reason in the brief's Model slot, for example `mid session; Opus subagent for the zone-map layout (trigger 1)`.
+
+### Cost preference
+If the playbook's own rules state a model policy in words (for example "Sonnet for every play, never Fable"), follow that over the defaults here and tell the human where it differs from the triggers above. Otherwise the human's cost preference (recorded in the playbook) moves the threshold. On `save tokens`, upgrade only for trigger 1 or 3, and say in the brief that taste is traded for cost when a trigger-1 play stays on mid. On `best quality`, all three triggers apply.
 
 ## Craft plays (sprites, textures, colors): `Mode: batch | interactive`
 Taste with no measurable check; the judgment dial alone won't carry it. Choose per play by the human's schedule.

@@ -13,12 +13,14 @@ Read via the platform adapter's READ_USAGE: percent of plan used, number of runn
 ## Thresholds (suggested; tune from data)
 | Used | Action |
 |---|---|
-| < 75% | Dispatch normally, within the chat cap. |
-| >= 75% | Stop launching new plays. Notify the human. |
-| >= 90% | Tell running players to put any pending question **in chat**, then write a handoff and stop. |
+| < 75% | Dispatch normally, within the cap of 4 running chats. |
+| >= 75% | Stop launching new plays. NOTIFY_HUMAN. |
+| >= 90% | The platform auto-pauses running players at about this point; the skill adds no stop of its own. A player that gets the pause notice puts any pending question **in chat** and writes the handoff below. |
 
 ## Handoff
-Each player writes what is done, what is next, open questions, and branch/PR state to a handoff file in its own working directory (the path the platform's pause notice names may differ; check). Record paused plays as `running`-paused in the status table so the QB resumes them, not respawns them.
+Each player writes what is done, what is next, open questions, and branch/PR state to `<ID>-handoff.md` in its own working directory. If the platform's pause notice names a different path, write there and record that path in the brief's `Previous run` slot on any relaunch.
+
+When CHECK_PLAYER shows a play was paused, set it to `paused` in the status table. Resume it, never respawn it, once usage is below 75% or the human says go: MESSAGE_PLAYER the paused session and point it at its handoff file, then set the status back to `running`.
 
 ## Record
 Add model and token cost per play to each process assessment, so model choice can be decided from numbers.

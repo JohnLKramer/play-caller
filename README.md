@@ -34,7 +34,7 @@ Play Caller captures that process as skills so the next drive starts from the le
 | `running-a-dispatch-loop` | QB | Opt-in timer dispatch (untested) |
 | `watching-usage` | QB | Usage thresholds (specified, partly unverified) |
 
-Skills use **abstract operations** (SPAWN_PLAYER, ASK_HUMAN, NOTIFY_HUMAN, SET_MY_PHASE, WAKE_LATER, READ_USAGE). `platforms/<name>.md` maps each to a platform's tools. To add a platform, copy `platforms/TEMPLATE.md`.
+Skills use **abstract operations** (SPAWN_PLAYER, MESSAGE_PLAYER, CHECK_PLAYER, SET_MY_PHASE, ASK_HUMAN, NOTIFY_HUMAN, WAKE_LATER, READ_USAGE). `platforms/<name>.md` maps each to a platform's tools. To add a platform, copy `platforms/TEMPLATE.md`.
 
 ## The process
 ```mermaid
