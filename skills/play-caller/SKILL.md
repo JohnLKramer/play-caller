@@ -33,6 +33,8 @@ Needs a platform that can start separate agent chats. Platform tool names live i
 7. **Audible when the facts change:** a player may add a play; you set its dependencies. Re-check hot spots (shared files) and owners.
 8. **Land the drive** (below), then the final audit play, then touchdown.
 
+After landings, `collating-process-feedback` gathers the players' process notes into one untracked document and marks the plays. When a player lands from a worktree, remove the worktree yourself; it cannot remove its own.
+
 Optional: `running-a-dispatch-loop` to start ready plays on a timer.
 
 ## Huddles: what the human decides
