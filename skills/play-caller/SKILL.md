@@ -25,8 +25,8 @@ Needs a platform that can start separate agent chats. Platform tool names live i
 
 ## The drive
 1. **Playbook exists and is checked.** Every play has Type, Outcome, Needs-you, Depends, Touches. If not, write it first.
-2. **Pick ready plays:** hard dependencies merged (`done` means PR merged, never a claim), no Needs-you, not already running. Plays with a look or taste decision are brainstorm plays: pre-brief them and cap them at 1 or 2 live at once.
-3. **Check usage** before each snap (`watching-usage`). 
+2. **Pick ready plays:** hard dependencies `done` (`done` means PR merged, never a claim; an audit with no PR is `done` once the human has read its report), no Needs-you, not already running. Plays with a look or taste decision are brainstorm plays: pre-brief them and cap them at 1 or 2 live at once.
+3. **Check usage** before each snap (`watching-usage`). Cap running chats at 4 (the first drive's peak) unless the playbook sets its own cap; the dispatch loop uses the same cap.
 4. **Call the play:** write the brief (**REQUIRED SUB-SKILL:** `briefing-a-player`), then SPAWN_PLAYER with model chosen per `reference/models-and-modes.md`.
 5. **Record the snap** in the status table (session id, status) before doing anything else.
 6. **Read the field:** when a player finishes or huddles, update status from sessions and PRs, not memory. Batch huddles into one prompt with recommended defaults.
@@ -40,13 +40,13 @@ Ask the human, in chat, before proceeding, for: a change to a settled decision, 
 
 ## Landing the drive
 - **Merge order (default):** the small PR that unblocks a waiting play first; then the biggest behavioral PR; then the smallest PR that overlaps it. Record the order in the status file.
-- **"Land it"**: the standard one-line command the human gives each player: *"Rebase on main, fix any conflicts or defects, merge, update status, write your process assessment."* A player merges only after the human issues it for that PR. Permission does not carry to the next PR.
-- After each merge the next player fetches, rebases, and **re-tests**: clean text merges still collide in behavior.
-- The QB never merges unprompted and never tells players "go ahead" on the human's behalf.
+- **"Land it"**: the standard one-line command the human gives each player: *"Rebase on main, fix any conflicts or defects, merge, update status, write your process assessment."* A player merges only after the human issues it for that PR, or the QB sends it under a standing order (below). Permission does not carry to the next PR.
+- After each merge the next player fetches and rebases, and **re-tests only if the rebase needs it** (it resolved conflicts, or the pulled-in commits touch files the player changed or depends on): a clean text merge can still collide in behavior.
+- The QB never merges unprompted and never tells players "go ahead" on the human's behalf, with one exception: a **standing order** the human wrote into the playbook. It must name its scope (which drive) and its conditions (for example: PR open, tests pass, no unresolved defect, no look pick outstanding). The QB may send "land it" for a PR only when every condition holds, and stops and asks if a player reports a defect it could not fix. A standing order covers only the scope it names and never carries to another drive. Without one, "go ahead" is the human's to give.
 
 ## Rules for the QB
 - Facts in a brief come from the code at HEAD, not the decision log. Date the check.
-- Status is derived (sessions, PRs). Never mark `done` without a merged PR.
+- Status is derived (sessions, PRs). Never mark `done` without a merged PR, except an audit (the human has read its report) or an `external` play (the human says so).
 - One status file, one format (`writing-a-playbook`). Do not invent side files.
 - The human may answer "I'm away, do whatever": that is not merge permission.
 
