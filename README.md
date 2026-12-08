@@ -31,6 +31,7 @@ Play Caller captures that process as skills so the next drive starts from the le
 | `writing-a-playbook` | QB | Play format and the strict status table |
 | `briefing-a-player` | QB | The brief template every player receives |
 | `running-a-play` | Player | Judgment dial, asking in chat, finishing, process assessment |
+| `migrating-a-playbook` | QB | Convert an existing playbook and status file to the current format, keeping originals until accepted |
 | `collating-process-feedback` | QB | Gather landed plays' process notes into one untracked document, mark the plays, delete the notes |
 | `running-a-dispatch-loop` | QB | Opt-in timer dispatch (untested) |
 | `watching-usage` | QB | Usage thresholds (specified, partly unverified) |
