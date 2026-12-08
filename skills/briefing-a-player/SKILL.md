@@ -24,7 +24,8 @@ Open for you:    <tuning you may pick and list; rules and money are asks>
 Facts at HEAD:   <2-3 quoted lines per fact the play relies on, with the date checked. Unsure? write "check".>
 Verification:    <shared tools by path ("extend, don't copy"), shapes/targets, how many runs>
 Cycle:           <which of brainstorm/spec/plan this type skips>
-Branch/PR:       <branch name pattern, where the PR goes, report path>
+Branch/PR:       <branch name pattern, where the PR goes, report path, and the absolute path for the process assessment (untracked, in the main checkout)>
+Environment:     <shell quirks the player will hit (sed flavor, missing `timeout`), and the absolute path of the working copy>
 Model:           <set explicitly on spawn: session model, any subagent delegation, and the trigger (see the play-caller skill's reference/models-and-modes.md)>
 Land it:         Follow running-a-play. Nothing merges until the human says "land it" for this PR.
 ```
@@ -33,6 +34,10 @@ Land it:         Follow running-a-play. Nothing merges until the human says "lan
 - **Resolve every "check" before you spawn:** open the code, repo guides and branch conventions yourself; reading is cheap and a player starting with a pile of "check" slots wastes its first turns. Leave "check" only for what you truly cannot see (a model not yet chosen counts: choose it).
 - **Facts at HEAD** are quoted from the code, not copied from a decision log; if two log rows disagree, say which supersedes and verify in code.
 - **Cycle line is mandatory:** a build writes tests and skips brainstorm, spec and plan; an audit is read-only, writes a report and skips brainstorm, spec and plan; a look brainstorm builds candidates behind a query flag, the human picks, then it builds; a craft play skips spec and plan, makes a cheap first pass, then shows thumbnails of three directions for one reaction before polishing (see the `play-caller` skill's `reference/models-and-modes.md`). Without this line players follow the repo's default cycle and ignore the brief.
+- **Verify every named tool or path exists** (`ls` it) at write time. If it does not, the brief says "write one at <path>" instead of naming it as present.
+- **Every control, limit or rule in the brief cites the decision that asks for it**, and two lines that could conflict say which wins. A line with no source is dropped or marked unsure.
+- **Name what a test author needs:** the sign convention, the exact lines or ids to edit, the hook point where two plays touch one file and who owns it, and what a size word ("very large") means in numbers.
+- **Definition of done includes stale wording:** when the play replaces a placeholder or changes a rule, say to grep docs and header comments for the old wording. A one-line stale hit outside Touches is fixed and recorded, not just listed, when it describes what this play changed.
 - **Tuning vs asks:** sizes, breakpoints and copy are tuning. Anything touching money, rules, settled decisions, or that removes or hides a settled thing (a chip, a button) is an ask.
 - **Pre-brief brainstorm plays:** read the repo, pull the open questions, draft 2 or 3 approaches with a recommendation, so the human reacts to a draft.
 - Name screen shapes (phone portrait, tablet landscape), not pixel widths.

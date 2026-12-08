@@ -60,6 +60,11 @@ Each cell starts with its value. Anything after the value, such as a parenthetic
 
 Only `ready` plays are dispatched. A Mermaid graph above the table is optional; change a node and its row together.
 
+## Brainstorm plays and shared logs
+- Build candidates on one shared core and switch them only by CSS selectors plus one JS flag, so the pick is a deletion. Commit the candidates (a WIP commit) before the huddle, so git holds the history.
+- A log that parallel plays append to (a decisions file) conflicts at rebase when everyone appends at the end. Give each play its own `### <play ID>` subheading, or append above a marker.
+- When a rule is stated in more than one doc, name the one that wins; a play that settles it updates all of them.
+
 ## Workers may add plays
 A finding that fits no play becomes a new play: the worker proposes it with Type, Outcome, Depends and Touches and tells the QB. The QB adds it with a Weight and a `Needs you` value (the human sets Weight), and writes its row's `Hard deps` cell. The first drive's biggest find was a missing "table zones" play that unblocked three others.
 

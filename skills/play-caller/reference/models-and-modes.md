@@ -17,6 +17,8 @@
 - **Most of the play, or spots too tangled to hand off:** start a native strongest-model session. Handing off tangled work costs more context than it saves.
 - **No trigger:** a mid session with no delegation.
 
+A mid session that delegates batches all its questions for the subagent into one call before its first fix.
+
 State the choice and the reason in the brief's Model slot, for example `mid session; Opus subagent for the zone-map layout (trigger 1)`.
 
 ### Cost preference
