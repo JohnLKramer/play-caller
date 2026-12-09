@@ -10,7 +10,7 @@ Each landed play leaves a process note. This skill moves their content into one 
 
 ## Steps (in this order; a failed step stops the run)
 1. **Find open plays:** rows in the status file whose Status starts with `done` and does not contain `feedback collected`. Running, paused and parked plays are left alone, even if a draft note exists.
-2. **Locate each note:** `<main checkout>/scratch/reports/<ID>-process.md` first, then search the repo for `<ID>-process.md` (a tracked one lives in the repo). A done play with no note stays unmarked and goes in your final report as "no note". Never invent one.
+2. **Locate each note:** `<main checkout>/scratch/reports/<ID>-process.md` first, then `git ls-files '*<ID>-process.md'` (a tracked one lives in the repo). A done play with no note stays unmarked and goes in your final report as "no note". Never invent one.
 3. **Write the collation** at `scratch/process-feedback.md` (untracked; confirm `git check-ignore` says so). If one exists, add to it and keep its earlier sections. Shape:
    - Header: sources (note files, dates), plays with no note.
    - `## Top asks`: table of items raised by three or more plays, with the plays and a **Count**.

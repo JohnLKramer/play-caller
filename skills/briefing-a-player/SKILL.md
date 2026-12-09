@@ -6,7 +6,7 @@ description: Use when you, as the orchestrating agent, are about to start a codi
 # Briefing a Player
 
 ## Overview
-The brief's quality decided every run in the first drive. Fill every slot below; an empty slot is a defect, write "none" or "check". Spawn with SPAWN_PLAYER through the platform adapter (`platforms/` in the `play-caller` skill), never by hand-typing tool names from memory.
+The brief's quality decides the run. Fill every slot below; an empty slot is a defect, write "none" or "check". Spawn with SPAWN_PLAYER through the platform adapter (`platforms/` in the `play-caller` skill), never by hand-typing tool names from memory.
 
 ## The brief (fill all slots, in this order)
 ```

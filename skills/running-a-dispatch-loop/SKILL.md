@@ -5,10 +5,10 @@ description: Use when the human wants ready plays started automatically on a tim
 
 # Running a Dispatch Loop
 
-**Status: untested.** Try first on a drive with several plays that can run side by side. It pays off only when a dependency finishes and nobody is there to say so; in the first drive the chain was mostly serial and the human was the gate (merging), so the loop would have saved only the "tell the QB" step.
+**Status: untested.** Try first on a drive with several plays that can run side by side. It pays off only when a dependency finishes and nobody is there to say so; when the chain is mostly serial and the human is the gate (merging), the loop saves only the "tell the QB" step.
 
 ## Each tick
-1. Read the status table (strict format; see `writing-a-playbook`). For each `running` play, CHECK_PLAYER. A session that ended in an error, or stopped with no PR and no handoff file, is a **failed player** (see Never).
+1. Read the status table (strict format; see `writing-a-playbook`). For each `running` play, CHECK_PLAYER for status only; read a session's summary only when its status shows it stopped. A session that ended in an error, or stopped with no PR and no handoff file, is a **failed player** (see Never).
 2. A play is **dispatchable** only if: status `ready`, every hard dependency `done` (an open PR does not count; an audit with no PR is `done` once the human has read its report), `Needs you` starts with `none` or is empty, Session is `none` or empty (not claimed).
 3. Free slots = cap minus running. Dispatch in ID order; prefer the play others wait on.
 4. **Claim before you spawn.** Write `claiming` in the play's Session cell, then SPAWN_PLAYER, then replace `claiming` with the session id before the next tick. A restart or slow tick then cannot launch it twice. A `claiming` cell left over from an earlier tick means a crash between spawn and write: do not dispatch it; look for a session for that play with CHECK_PLAYER, record its id if you find one, otherwise NOTIFY_HUMAN.
@@ -20,7 +20,7 @@ Keep loop state in the playbook's status file (path in the playbook-level rules)
 
 ## Settings
 - Interval **10 to 15 minutes** (a hand merge needs no faster response; empty ticks still cost a turn and grow context). Use a long fallback (20+ minutes) when a player's completion will wake you anyway.
-- Cap **4** running chats, the same cap as the drive (`play-caller`). Check usage first (`watching-usage`); at the stop-spawning threshold, dispatch nothing and notify once, but keep ticking until the timeout so finished plays and merges are still noticed. Dispatch again when usage drops below the threshold.
+- Cap on running chats: the one in `play-caller`. Check usage first (`watching-usage`); at the stop-spawning threshold, dispatch nothing and notify once, but keep ticking until the timeout so finished plays and merges are still noticed. Dispatch again when usage drops below the threshold.
 - Timeout about 2 hours, then notify and stop.
 
 ## Never

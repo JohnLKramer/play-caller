@@ -29,7 +29,7 @@ Do not stop for anything the dial lets you decide.
 ## Work
 - Follow the brief's Cycle line over the repo's default cycle.
 - Before relying on a Touches/Facts line, check it against the code. If the brief is wrong, record that in the report.
-- Check main (`fetch`, `log HEAD..origin/main`) at start, before each commit, before finishing; rebase if it moved. **Re-test after a rebase only if it needs it:** you resolved conflicts, or the commits you pulled in touch files you changed or depend on. A rebase that pulled in nothing relevant needs no re-test.
+- Check main (`fetch`, `log --oneline -n 20 HEAD..origin/main`) at start, before each commit, before finishing; rebase if it moved. **Re-test after a rebase only if it needs it:** you resolved conflicts, or the commits you pulled in touch files you changed or depend on. A rebase that pulled in nothing relevant needs no re-test.
 - Verification means more than static shots: run the sequence the brief names in one session (e.g. ten consecutive hands); state carries bugs single scenarios miss. No slack in clip or overlap checks.
 - Use the shared tools named in the brief; extend them, don't copy them. If a named tool or path does not exist, say so in the report and write it at the path the brief gives (or the most obvious tracked path); do not quietly build a private copy.
 - Use absolute paths. Never `cd` out of your working copy: a shell that lands in another checkout edits the wrong tree.
