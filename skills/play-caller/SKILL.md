@@ -26,7 +26,7 @@ Needs a platform that can start separate agent chats. Platform tool names live i
 ## The drive
 1. **Playbook exists and is checked.** Every play has Type, Outcome, Needs-you, Depends, Touches. If not, write it first.
 2. **Pick ready plays:** hard dependencies `done` (`done` means PR merged, never a claim; an audit with no PR is `done` once the human has read its report), no Needs-you, not already running. Plays with a look or taste decision are brainstorm plays: pre-brief them and cap them at 1 or 2 live at once.
-3. **Check usage** before each snap (`watching-usage`). Cap running chats at 4 (the first drive's peak) unless the playbook sets its own cap; the dispatch loop uses the same cap.
+3. **Check usage** before each snap (`watching-usage`). Cap running chats at 4 unless the playbook sets its own cap; `watching-usage` and the dispatch loop use this cap.
 4. **Call the play:** write the brief (**REQUIRED SUB-SKILL:** `briefing-a-player`), then SPAWN_PLAYER with model chosen per `reference/models-and-modes.md`.
 5. **Record the snap** in the status table (session id, status) before doing anything else.
 6. **Read the field:** when a player finishes or huddles, update status from sessions and PRs, not memory. Batch huddles into one prompt with recommended defaults.

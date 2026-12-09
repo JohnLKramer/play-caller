@@ -5,7 +5,7 @@ description: Use when about to start another player chat, while several run at o
 
 # Watching Usage
 
-**Status: specified, not built.** First drive ran four strongest-model chats with no monitor; three plays were auto-paused mid-run at about 90%.
+**Status: specified, not built.** Running several strongest-model chats with no monitor gets plays auto-paused mid-run at about 90%.
 
 ## Before each snap
 Read via the platform adapter's READ_USAGE: percent of plan used, number of running chats, model mix (the strongest model costs more). On Nimbalyst the percent arrives as harness notices (about 75%, then an auto-pause at 90%), not a tool you call, so act on any such notice already in your context before snapping. If no source reports percent, ask the human once and note the answer's time.
@@ -13,7 +13,7 @@ Read via the platform adapter's READ_USAGE: percent of plan used, number of runn
 ## Thresholds (suggested; tune from data)
 | Used | Action |
 |---|---|
-| < 75% | Dispatch normally, within the cap of 4 running chats. |
+| < 75% | Dispatch normally, within the running-chat cap in `play-caller`. |
 | >= 75% | Stop launching new plays. NOTIFY_HUMAN. |
 | >= 90% | The platform auto-pauses running players at about this point; the skill adds no stop of its own. A player that gets the pause notice puts any pending question **in chat** and writes the handoff below. |
 

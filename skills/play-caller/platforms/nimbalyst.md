@@ -11,11 +11,11 @@ Maps Play Caller's abstract operations to Nimbalyst tools. Several are deferred:
 | ASK_HUMAN | `PromptForUserInput` or `AskUserQuestion` in the chat. Images first, then the one-line ask with full `file://` URLs. |
 | NOTIFY_HUMAN | `notify_user`. Suppressed with `skippedReason: app_focused` when the app is in front: never the only channel for a question. |
 | WAKE_LATER | `ScheduleWakeup` (dynamic `/loop`) or `schedule_wakeup`. |
-| READ_USAGE | **Unverified.** No on-demand usage tool found. In epic 1 agents were *told*: a notice appeared at about 75% ("usage hit 75%") and an auto-pause plugin fired at 90 to 92% of the 5-hour budget, naming a handoff path. Treat those notices as the signal. If one is in your context, trust it; if you know another source (a tool, a status line, a file), record it here. Otherwise count running chats and model mix and ask the human. |
+| READ_USAGE | **Unverified.** No on-demand usage tool found. Agents are *told*: a notice appeared at about 75% ("usage hit 75%") and an auto-pause plugin fired at 90 to 92% of the 5-hour budget, naming a handoff path. Treat those notices as the signal. If one is in your context, trust it; if you know another source (a tool, a status line, a file), record it here. Otherwise count running chats and model mix and ask the human. |
 
-## Known friction (from epic 1)
+## Known friction
 - Nimbalyst creates worktrees under `<repo>_worktrees/<name>` on `worktree/*` branches, not in a repo-chosen folder. Players branch `<type>/<ID>-<name>` inside them and never push `worktree/*`. Say who removes the worktree after merge.
-- Usage auto-pause hit 3 of 8 plays mid-run. Put any pending question in chat before stopping.
+- Usage auto-pause can hit a play mid-run. Put any pending question in chat before stopping.
 - Players cannot see images shown with `display_to_user`; they must `Read` the files.
 - zsh gotchas: quote `"${C}:refs/..."`, `sed -i ''` differs, no `timeout`; run long jobs in the background; use absolute paths.
 - The brainstorming skill expects spec then plan. A look play that builds candidates in the real UI behind a query flag, user picks, then builds, should say so in the brief.

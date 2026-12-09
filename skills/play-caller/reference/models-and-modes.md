@@ -1,6 +1,6 @@
 # Models and modes
 
-**Status: guesses from epic 1; only the Sonnet build was verified.** A player chat on Nimbalyst can spawn subagents (confirmed by the human). The thresholds below are untested. Record model and token cost per play in each player's process assessment, then decide from numbers.
+**Status: untested guesses; only the Sonnet build was verified.** A player chat on Nimbalyst can spawn subagents (confirmed by the human). The thresholds below are untested. Record model and token cost per play in each player's process assessment, then decide from numbers.
 
 ## Model
 **Default: a mid-model session (Sonnet).** It handles most plays well: measuring, research, logic with tests, copy, audit synthesis, a rebase or merge ("land it"), and the QB itself. Upgrade to the strongest model (Opus) only when a trigger below fires. Never go above Opus unless the human asks. Set the model explicitly on every spawn.

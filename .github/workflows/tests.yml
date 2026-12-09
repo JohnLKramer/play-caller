@@ -1,0 +1,11 @@
+name: tests
+on:
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: bash tests/run.sh "origin/${{ github.base_ref }}"

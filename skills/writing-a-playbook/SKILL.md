@@ -39,7 +39,7 @@ One file per playbook, linked from the playbook. A new playbook names it `<playb
 
 | Item | Status | Hard deps | Needs you | Session | PR |
 |---|---|---|---|---|---|
-| C-05 | done | C-03, C-04 | none | d4625597-696e-4ba2-b78f-ebefd2b2368d | #42 (magnifier panel, A) |
+| C-05 | done | C-03, C-04 | none | <session-id> | #42 (magnifier panel, A) |
 
 Each cell starts with its value. Anything after the value, such as a parenthetical note, is for people; machine reads stop at the value.
 - **Item:** the play ID as written in the playbook (`C-05`, `C-06c`, `D2b`).
@@ -66,8 +66,7 @@ Only `ready` plays are dispatched. A Mermaid graph above the table is optional; 
 - When a rule is stated in more than one doc, name the one that wins; a play that settles it updates all of them.
 
 ## Workers may add plays
-A finding that fits no play becomes a new play: the worker proposes it with Type, Outcome, Depends and Touches and tells the QB. The QB adds it with a Weight and a `Needs you` value (the human sets Weight), and writes its row's `Hard deps` cell. The first drive's biggest find was a missing "table zones" play that unblocked three others.
-
+A finding that fits no play becomes a new play: the worker proposes it with Type, Outcome, Depends and Touches and tells the QB. The QB adds it with a Weight and a `Needs you` value (the human sets Weight), and writes its row's `Hard deps` cell.
 ## Re-measure before starting
 A play acting on an audit number re-measures at HEAD first: main moves.
 
