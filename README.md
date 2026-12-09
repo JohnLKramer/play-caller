@@ -87,3 +87,6 @@ sequenceDiagram
 
 ## Verification status
 Baseline pressure tests (no skill) and re-runs (with skill) were done for brief shape and ask-versus-decide, one run each. Dispatch loop, usage monitor, model guidance and craft mode are untested. READ_USAGE source on Nimbalyst is unverified. Evidence came from one drive of 8 plays (kit in `scratch/`).
+
+## Tests
+`bash tests/run.sh [base-ref]` runs the deterministic checks: `tests/lint.sh` (frontmatter, size caps, links, unbounded commands, volatile text, duplicated numbers, operations defined in the adapter), `tests/install-check.sh` (`install.sh claude` against a temp `HOME`) and `tests/words.sh` (with a base ref, fails if total words grow over 5%). CI runs it on pull requests. Behaviour tests that drive a model are not built; see the sketch in `scratch/`.
