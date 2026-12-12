@@ -24,16 +24,19 @@ Needs a platform that can start separate agent chats. Platform tool names live i
 | Touchdown | Epic done: every PR merged, final report written |
 
 ## The drive
-1. **Playbook exists and is checked.** Every play has Type, Outcome, Needs-you, Depends, Touches. If not, write it first.
+1. **Playbook exists and is checked.** Every play has Type, Outcome, Needs-you, Depends, Touches. If not, write it first. Write your QB line in the status file with your id from MY_SESSION_ID (format in `writing-a-playbook`).
 2. **Pick ready plays:** hard dependencies `done` (`done` means PR merged, never a claim; an audit with no PR is `done` once the human has read its report), no Needs-you, not already running. Plays with a look or taste decision are brainstorm plays: pre-brief them and cap them at 1 or 2 live at once.
 3. **Check usage** before each snap (`watching-usage`). Cap running chats at 4 unless the playbook sets its own cap; `watching-usage` and the dispatch loop use this cap.
 4. **Call the play:** write the brief (**REQUIRED SUB-SKILL:** `briefing-a-player`), then SPAWN_PLAYER with model chosen per `reference/models-and-modes.md`.
 5. **Record the snap** in the status table (session id, status) before doing anything else.
-6. **Read the field:** when a player finishes or huddles, update status from sessions and PRs, not memory. Batch huddles into one prompt with recommended defaults.
-7. **Audible when the facts change:** a player may add a play; you set its dependencies. Re-check hot spots (shared files) and owners.
-8. **Land the drive** (below), then the final audit play, then touchdown.
+6. **Regenerate the status page** after every status write: `python3 scripts/status-page.py <status file> --out <untracked path>/status.html --session-link '<SESSION_LINK>'`. If it lists format problems (exit 2), fix the status file before the next snap. Give the human the page's `file://` URL once.
+7. **Read the field:** when a player finishes or huddles, update status from sessions and PRs, not memory. Batch huddles into one prompt with recommended defaults.
+8. **Audible when the facts change:** a player may add a play; you set its dependencies. Re-check hot spots (shared files) and owners.
+9. **Land the drive** (below), then the final audit play, then touchdown.
 
 After landings, `collating-process-feedback` gathers the players' process notes into one untracked document and marks the plays. When a player lands from a worktree, remove the worktree yourself; it cannot remove its own.
+
+A player may hand its play to a fresh chat (`substituting-a-player`); that is not a new play.
 
 Optional: `running-a-dispatch-loop` to start ready plays on a timer.
 
@@ -64,3 +67,4 @@ Ask the human, in chat, before proceeding, for: a change to a settled decision, 
 ## Supporting files
 - `platforms/nimbalyst.md`: operation mapping. `platforms/TEMPLATE.md`: add a platform.
 - `reference/models-and-modes.md`: model choice, batch vs interactive craft work.
+- `scripts/status-page.py`: status-file check and static status page (step 6).

@@ -5,4 +5,5 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 bash "$here/lint.sh"
 bash "$here/install-check.sh"
+bash "$here/status-page-check.sh"
 bash "$here/words.sh" "$@"

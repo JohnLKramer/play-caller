@@ -60,6 +60,10 @@ Each cell starts with its value. Anything after the value, such as a parenthetic
 
 Only `ready` plays are dispatched. A Mermaid graph above the table is optional; change a node and its row together.
 
+**QB line:** above each drive's table, `QB: <session id> ("<chat title>")`. A line above every drive heading covers each drive without its own. The QB who takes a drive writes or replaces it before anything else.
+
+**Check and page:** `python3 scripts/status-page.py <status file> --out <page.html>` in the `play-caller` skill writes a static page of the QB and running players per drive. It reads what it can and lists every break in this format at the top (a blank line inside a table, for example, hides the rows below it from a dispatch loop). Session links come from the adapter's SESSION_LINK.
+
 ## Brainstorm plays and shared logs
 - Build candidates on one shared core and switch them only by CSS selectors plus one JS flag, so the pick is a deletion. Commit the candidates (a WIP commit) before the huddle, so git holds the history.
 - A log that parallel plays append to (a decisions file) conflicts at rebase when everyone appends at the end. Give each play its own `### <play ID>` subheading, or append above a marker.

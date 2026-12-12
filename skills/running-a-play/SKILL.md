@@ -35,6 +35,7 @@ Do not stop for anything the dial lets you decide.
 - Use absolute paths. Never `cd` out of your working copy: a shell that lands in another checkout edits the wrong tree.
 - Prefer the Edit tool or a script you can re-read over `sed -i` (its flags differ between GNU and BSD), and check `git diff --stat` after any scripted edit to see that it wrote. A wrapper that reports success can hide a failed inner command, so read the output file.
 - Run anything that can pass about 2 minutes (browser sweeps, full suites) in the background, output to a file, and read the file. A foreground run hits the tool's time limit and a pipe hides progress.
+- **Before a quiet stretch** you expect to run 10 minutes or more with no chat message (a sweep, a long build, a full suite), post one line in chat: what you are starting, about how long it takes, and what you will show next. It is not a huddle: do not stop or wait for a reply. If it runs past twice the estimate, post one more line saying why.
 - A play that replaces a placeholder owns every line that described it: before you finish, grep the requirements, maps and file header comments for the old wording and update or list each hit.
 - Test scripts assert on ids and states, not on copy or position, and wait for a state to clear instead of a fixed delay. A test-side mistake reads as a product bug, so suspect the script first.
 - Say what you could not verify (a real device, a real finger, a browser you do not have). Do not rate a risk you could not observe as low.
@@ -53,6 +54,7 @@ Do not stop for anything the dial lets you decide.
   4. Write the **process assessment** at the absolute path the brief names (`<main checkout>/scratch/reports/<ID>-process.md`): timeline, what worked, what didn't, concrete improvements, what you were unsure how to do, model and cost (say so if you cannot see the cost). Be candid; cite moments. It is untracked: never commit it or put it in the PR. **The play is not landed without it**: if you cannot write it, say so and stop at this step.
   5. End with a short summary: what exists, absolute links, what you decided alone, what is open.
   6. **Board status, last:** SET_MY_PHASE to `complete`. A landed play must never stay on the board as open work.
+- Handing the play to a fresh chat: `substituting-a-player`.
 - Landing needs the main checkout. If you work in a worktree you cannot remove it from inside your own session: leave it and tell the QB, who removes it.
 - Move through planning, implementing and validating as you go when cheap, but the `complete` after landing is the one that matters. If the play ends any other way (parked, abandoned, handed back), set the phase that says so rather than leaving it at implementing.
 

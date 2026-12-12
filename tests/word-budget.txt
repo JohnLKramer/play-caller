@@ -1,0 +1,7 @@
+# Word ceilings for skill text that sits in an agent's context. tests/words.sh fails when a unit
+# goes over its ceiling. Raising one is a deliberate edit to this file; say why in the PR.
+#
+# unit          ceiling  files (paths under skills/; "descriptions" = every skill's frontmatter description)
+descriptions    360      descriptions
+player          1830     running-a-play/SKILL.md play-caller/platforms/nimbalyst.md
+qb              4590     play-caller/SKILL.md play-caller/platforms/nimbalyst.md writing-a-playbook/SKILL.md briefing-a-player/SKILL.md watching-usage/SKILL.md play-caller/reference/models-and-modes.md
