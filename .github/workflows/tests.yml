@@ -1,11 +1,27 @@
 name: tests
 on:
   pull_request:
+permissions:
+  contents: read
 jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      # This repo uses SHA-256 object ids. actions/checkout cannot fetch them
+      # (actions/checkout#1843, still open), so check out with git directly:
+      # the PR's merge commit, plus the base branch the word budget compares against.
+      - name: Check out (SHA-256)
+        env:
+          TOKEN: ${{ github.token }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          git init --quiet --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c http.extraheader="$auth" fetch --no-tags origin \
+            "+${GITHUB_REF}:refs/remotes/origin/pr-merge" \
+            "+refs/heads/${BASE}:refs/remotes/origin/${BASE}"
+          git checkout --quiet --detach origin/pr-merge
+          git log --oneline -n 1
       - run: bash tests/run.sh "origin/${{ github.base_ref }}"
