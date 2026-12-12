@@ -53,7 +53,7 @@ for f in skills/*/SKILL.md skills/*/*/*.md; do
     ref="${ref//\`/}"
     # Only hyphenated names that exactly match a known skill prefix are treated as skill references.
     case "$ref" in
-      play-caller|writing-a-playbook|watching-usage|running-a-play|running-a-dispatch-loop|collating-process-feedback|briefing-a-player|migrating-a-playbook) ;;
+      play-caller|writing-a-playbook|watching-usage|running-a-play|running-a-dispatch-loop|collating-process-feedback|briefing-a-player|migrating-a-playbook|substituting-a-player) ;;
       *) continue ;;
     esac
     [[ -d "skills/$ref" ]] || fail "$f:$ln" "skill '$ref' is not a directory under skills/"

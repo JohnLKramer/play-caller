@@ -31,6 +31,7 @@ Play Caller captures that process as skills so the next drive starts from the le
 | `writing-a-playbook` | QB | Play format and the strict status table |
 | `briefing-a-player` | QB | The brief template every player receives |
 | `running-a-play` | Player | Judgment dial, asking in chat, finishing, process assessment |
+| `substituting-a-player` | Player | Hand a play to a fresh chat mid-play: handoff, successor in the same worktree, status row and QB told |
 | `migrating-a-playbook` | QB | Convert an existing playbook and status file to the current format, keeping originals until accepted |
 | `collating-process-feedback` | QB | Gather landed plays' process notes into one untracked document, mark the plays, delete the notes |
 | `running-a-dispatch-loop` | QB | Opt-in timer dispatch (untested) |
@@ -51,7 +52,7 @@ sequenceDiagram
     loop each ready play (hard deps merged, no Needs-you, usage ok)
         Q->>Q: watching-usage
         Q->>P: briefing-a-player, SPAWN_PLAYER (snap)
-        Q->>Q: record session id in status table
+        Q->>Q: record session id in status table, regenerate status page
         P->>P: running-a-play (judgment dial)
         alt needs the human (money, rules, settled thing, taste)
             P->>H: Huddle: question in chat + notification
@@ -89,4 +90,4 @@ sequenceDiagram
 Baseline pressure tests (no skill) and re-runs (with skill) were done for brief shape and ask-versus-decide, one run each. Dispatch loop, usage monitor, model guidance and craft mode are untested. READ_USAGE source on Nimbalyst is unverified. Evidence came from one drive of 8 plays (kit in `scratch/`).
 
 ## Tests
-`bash tests/run.sh [base-ref]` runs the deterministic checks: `tests/lint.sh` (frontmatter, size caps, links, unbounded commands, volatile text, duplicated numbers, operations defined in the adapter), `tests/install-check.sh` (`install.sh claude` against a temp `HOME`) and `tests/words.sh` (with a base ref, fails if total words grow over 5%). CI runs it on pull requests. Behaviour tests that drive a model are not built; see the sketch in `scratch/`.
+`bash tests/run.sh [base-ref]` runs the deterministic checks: `tests/lint.sh` (frontmatter, size caps, links, unbounded commands, volatile text, duplicated numbers, operations defined in the adapter), `tests/install-check.sh` (`install.sh claude` against a temp `HOME`) `tests/status-page-check.sh` (the status page script against fixtures) and `tests/words.sh` (fails when the skill text an agent loads goes over its ceiling in `tests/word-budget.txt`: every description, the player's files and the QB's files; with a base ref it also prints each unit's size there). CI runs it on pull requests. Behaviour tests that drive a model are not built; see the sketch in `scratch/`.
