@@ -10,7 +10,8 @@ A fresh player takes over your play: same branch, PR and working copy. It can ru
 ## Before you spawn
 - **Successor's model:** same provider: your model and effort. Another provider: the provider the human or playbook named; you pick its model at your tier (`reference/models-and-modes.md` in the `play-caller` skill, models from the adapter's list). No provider named: ASK_HUMAN in chat, then stop.
 - **The gate is the successor's provider**, not yours: READ_USAGE for it. Your own provider being at its limit is why you hand off; the stop-spawning threshold (`watching-usage`) applies only when the successor's provider is at it too.
-- **Cannot spawn** (target at threshold, unavailable, or unnamed): do steps 1 and 2, set the status row to `paused` (Session cell unchanged), tell the human in chat with the handoff path, SET_MY_PHASE `validating`, stop. A new chat on any provider, started by the human or the QB, resumes from that handoff; its brief's Previous run slot names it.
+- **The successor starts where your chat started** (your environment's primary working directory), and a sandboxed provider such as Codex can write nowhere else. If the play's worktree (`git rev-parse --show-toplevel` where you edit) is another directory, you cannot spawn: take the path below and say why.
+- **Cannot spawn** (target at threshold, unavailable, unnamed, or the play's worktree is not where your chat started): do steps 1 and 2, set the status row to `paused` (Session cell unchanged), tell the human in chat with the handoff path and why, tell the QB (MESSAGE_PLAYER as a status report), SET_MY_PHASE `validating`, stop. A new chat on any provider, started by the human or the QB, resumes from that handoff; its brief's Previous run slot names it.
 
 ## Steps, in order
 1. **Known state:** finish or back out the edit in hand; commit and push to the play's branch.
