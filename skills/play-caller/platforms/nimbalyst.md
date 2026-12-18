@@ -5,7 +5,7 @@ Maps Play Caller's abstract operations to Nimbalyst tools. Several are deferred:
 | Operation | Nimbalyst |
 |---|---|
 | SPAWN_PLAYER | `spawn_session` (the `/launch-new-session` skill). Set `isolated: true`, `reporting: "none"` (fire and forget) or `"final"` (notifies on finish, error or needs-input; the worker nests under the QB session), `useWorktree: true` for any play that edits files, a short title `<ID> <name>`, and the model and `effortLevel` explicitly. |
-| SPAWN_SUCCESSOR | `spawn_session`: `besideCaller: true`, `reporting: "none"`, explicit model and `effortLevel`; no `useWorktree` or `isolated` (it shares your worktree). |
+| SPAWN_SUCCESSOR | `spawn_session`: `besideCaller: true`, `reporting: "none"`, explicit model and `effortLevel`; no `useWorktree` or `isolated` (it shares your worktree). Pick the model from `ai_list_models`: another provider's model is how a play switches provider. **Unverified** that `besideCaller` works across providers. |
 | MESSAGE_PLAYER | `send_prompt` (`messageKind: "status"` for a report) |
 | CHECK_PLAYER | `get_session_status`, `get_session_summary`, `list_spawned_sessions` |
 | SET_MY_PHASE | `update_session_meta` (no id; for your own chat). `update_session_board` changes *another* session and needs its id. A player sets `phase: "complete"` after landing (the human's "land it" is the approval). The QB checks each landed play's session with `get_session_status` and sets `complete` through `update_session_board` if the player did not. |
