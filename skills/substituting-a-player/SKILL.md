@@ -15,13 +15,13 @@ A fresh player takes over your play: same branch, PR and working copy. It can ru
 ## Steps, in order
 1. **Known state:** finish or back out the edit in hand; commit and push to the play's branch.
 2. **Handoff** at `<main checkout>/scratch/reports/<ID>-handoff-<n>.md` (untracked), `n` = the number of existing `<ID>-handoff-*.md` files + 1 (1 for the first player's). Never overwrite an earlier one. Sections:
-   - **State:** branch, PR, commit, what is left, in order.
+   - **State:** the play's worktree (absolute path, from `git rev-parse --show-toplevel`), branch, PR, commit, what is left, in order.
    - **The human's words:** every preference and decision from this chat, one line each, quoted, including any provider choice and any "land it". Changing one is an ask.
    - **Dead ends:** what failed and why.
    - **Tools:** commands that build or check the work; untracked files.
    - **Open:** questions waiting on the human; the successor asks them first.
    - **For the process note:** the earlier handoffs' notes copied in, then yours: provider, model, timeline, what worked, what didn't, cost if visible.
-3. **Spawn** with SPAWN_SUCCESSOR, the model and effort from above, title `<ID> <name> (cont. <n>)` with the same `n` as your handoff. Prompt: your brief unchanged except Model (provider and model) and Previous run: your session id, the commit, the handoff path, "read it first, then post one line in chat saying what you start with".
+3. **Spawn** with SPAWN_SUCCESSOR, the model and effort from above, title `<ID> <name> (cont. <n>)` with the same `n` as your handoff. Prompt: your brief unchanged except Model (provider and model) and Previous run: your session id, the commit, the worktree path, the handoff path, "read it first, then post one line in chat saying what you start with".
 4. **Status row:** Session cell becomes the new id; nothing else changes.
 5. **Tell the QB** (MESSAGE_PLAYER as a status report, to the status file's QB line): play, old and new ids, new provider.
 6. **Stop editing:** you share the working copy.
@@ -29,4 +29,4 @@ A fresh player takes over your play: same branch, PR and working copy. It can ru
 8. SET_MY_PHASE to `complete`: this chat is done, not the play.
 
 ## Taking over
-Read every `<ID>-handoff-*.md`, newest first. If the human's words in them include an instruction to land this PR, you may land after finishing; otherwise ask. The player that lands writes one process assessment covering every run, from the handoffs' process notes.
+First, run `git rev-parse --show-toplevel` and compare it with the worktree path in the newest handoff. If they differ, or you cannot write there, change nothing: post both paths in chat and to the QB (MESSAGE_PLAYER as a status report), SET_MY_PHASE `validating`, and stop. The human starts a chat from the play's worktree. Then read every `<ID>-handoff-*.md`, newest first. If the human's words in them include an instruction to land this PR, you may land after finishing; otherwise ask. The player that lands writes one process assessment covering every run, from the handoffs' process notes.
