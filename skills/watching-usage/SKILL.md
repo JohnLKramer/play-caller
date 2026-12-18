@@ -18,9 +18,9 @@ Read via the platform adapter's READ_USAGE: percent of plan used, number of runn
 | >= 90% | The platform auto-pauses running players at about this point; the skill adds no stop of its own. A player that gets the pause notice puts any pending question **in chat** and writes the handoff below. |
 
 ## Handoff
-Each player writes what is done, what is next, open questions, and branch/PR state to `<ID>-handoff.md` in its own working directory. If the platform's pause notice names a different path, write there and record that path in the brief's `Previous run` slot on any relaunch.
+Each player writes its handoff as `substituting-a-player` says. If the platform's pause notice names a different path, write there and record that path in the brief's `Previous run` slot on any relaunch.
 
-When CHECK_PLAYER shows a play was paused, set it to `paused` in the status table. Resume it, never respawn it, once usage is below 75% or the human says go: MESSAGE_PLAYER the paused session and point it at its handoff file, then set the status back to `running`.
+Usage is per provider: read each provider you use separately. When CHECK_PLAYER shows a play was paused, set it to `paused` in the status table. Resume it, never respawn it, once its provider is below 75% or the human says go: MESSAGE_PLAYER the paused session and point it at its handoff file, then set the status back to `running`. If the human names another provider instead, start a new chat on it from the handoff (`substituting-a-player`, "Cannot spawn").
 
 ## Record
 Add model and token cost per play to each process assessment, so model choice can be decided from numbers.

@@ -6,11 +6,29 @@ Needs a platform that can start separate agent chats. Launching on Nimbalyst; ot
 
 ## Install
 ```bash
-./install.sh claude
+./install.sh claude            # one harness
+./install.sh claude codex pi   # several
+./install.sh all               # every harness below
 ```
-Symlinks each folder under `skills/` into `~/.claude/skills/` (works for Nimbalyst too, since it runs Claude Code). Whole folders are linked so `play-caller` keeps its `platforms/` and `reference/`. Re-running is safe: links that already point here are skipped. If a name is taken by something else, the script stops with an error and changes nothing further.
+Symlinks each folder under `skills/` into the harness's user-level skills directory. Whole folders are linked so `play-caller` keeps its `platforms/` and `reference/`.
 
-Claude is the only harness the script supports today. For others, link the folders by hand: Codex, Copilot CLI and Gemini CLI read `~/.agents/skills/`.
+| Harness | Directory | Confidence |
+|---|---|---|
+| `claude` (also Nimbalyst, which runs Claude Code) | `~/.claude/skills` | tested |
+| `codex`, `agents` | `~/.agents/skills` (the cross-tool directory Gemini CLI, Pi, OpenCode and Kimi also read) | from docs; Codex's own docs disagree with `~/.codex/skills` |
+| `gemini` | `~/.gemini/skills` | from docs |
+| `antigravity` | `~/.gemini/config/skills` (older builds: `~/.gemini/antigravity/skills`) | from docs |
+| `cursor` | `~/.cursor/skills` | community catalog only |
+| `devin` | `~/.config/devin/skills` | from docs |
+| `opencode` | `~/.config/opencode/skills` | from docs |
+| `pi` | `~/.pi/agent/skills` | from docs |
+| `qwen` | `~/.qwen/skills` | from docs |
+| `kimi` | `$KIMI_CODE_HOME/skills`, default `~/.kimi-code/skills` (older kimi-cli: `~/.kimi/skills`) | from docs |
+| `muse` | not supported: no documented directory; use `muse skills` or `muse plugins` | none |
+
+Only Claude is exercised against a real install. The rest are tested against a throwaway `HOME`, so a wrong path in the table is a one-line fix in `install.sh`.
+
+Re-running is safe. A skill that already resolves to this repo is reported as `already linked`, however it got there: this script's link, another link to the same place, or a skills directory that is itself a link (to `skills/` here, or to a shared directory several tools use). Two harnesses that share a directory are linked once. If a name is taken by something else, that skill is skipped with a message, the rest still link, and the script exits 1.
 
 Per-project instead of global: link into the project's `.claude/skills/` (here `.claude` is a symlink to `.agents`).
 
@@ -31,7 +49,7 @@ Play Caller captures that process as skills so the next drive starts from the le
 | `writing-a-playbook` | QB | Play format and the strict status table |
 | `briefing-a-player` | QB | The brief template every player receives |
 | `running-a-play` | Player | Judgment dial, asking in chat, finishing, process assessment |
-| `substituting-a-player` | Player | Hand a play to a fresh chat mid-play: handoff, successor in the same worktree, status row and QB told |
+| `substituting-a-player` | Player | Hand a play to a fresh chat mid-play, on the same or another model provider, and back again: numbered handoffs, successor in the same worktree, status row and QB told |
 | `migrating-a-playbook` | QB | Convert an existing playbook and status file to the current format, keeping originals until accepted |
 | `collating-process-feedback` | QB | Gather landed plays' process notes into one untracked document, mark the plays, delete the notes |
 | `running-a-dispatch-loop` | QB | Opt-in timer dispatch (untested) |
@@ -90,4 +108,4 @@ sequenceDiagram
 Baseline pressure tests (no skill) and re-runs (with skill) were done for brief shape and ask-versus-decide, one run each. Dispatch loop, usage monitor, model guidance and craft mode are untested. READ_USAGE source on Nimbalyst is unverified. Evidence came from one drive of 8 plays (kit in `scratch/`).
 
 ## Tests
-`bash tests/run.sh [base-ref]` runs the deterministic checks: `tests/lint.sh` (frontmatter, size caps, links, unbounded commands, volatile text, duplicated numbers, operations defined in the adapter), `tests/install-check.sh` (`install.sh claude` against a temp `HOME`) `tests/status-page-check.sh` (the status page script against fixtures) and `tests/words.sh` (fails when the skill text an agent loads goes over its ceiling in `tests/word-budget.txt`: every description, the player's files and the QB's files; with a base ref it also prints each unit's size there). CI runs it on pull requests. Behaviour tests that drive a model are not built; see the sketch in `scratch/`.
+`bash tests/run.sh [base-ref]` runs the deterministic checks: `tests/lint.sh` (frontmatter, size caps, links, unbounded commands, volatile text, duplicated numbers, operations defined in the adapter), `tests/install-check.sh` (`install.sh` against temp `HOME`s) `tests/status-page-check.sh` (the status page script against fixtures) and `tests/words.sh` (fails when the skill text an agent loads goes over its ceiling in `tests/word-budget.txt`: every description, the player's files and the QB's files; with a base ref it also prints each unit's size there). CI runs it on pull requests. Behaviour tests that drive a model are not built; see the sketch in `scratch/`.
