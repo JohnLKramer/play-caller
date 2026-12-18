@@ -5,7 +5,7 @@ Maps Play Caller's abstract operations to Nimbalyst tools. Several are deferred:
 | Operation | Nimbalyst |
 |---|---|
 | SPAWN_PLAYER | `spawn_session` (the `/launch-new-session` skill). Set `isolated: true`, `reporting: "none"` (fire and forget) or `"final"` (notifies on finish, error or needs-input; the worker nests under the QB session), `useWorktree: true` for any play that edits files, a short title `<ID> <name>`, and the model and `effortLevel` explicitly. |
-| SPAWN_SUCCESSOR | `spawn_session`: `besideCaller: true`, `reporting: "none"`, explicit model and `effortLevel`; no `useWorktree` or `isolated` (it shares your worktree). Pick the model from `ai_list_models`: another provider's model is how a play switches provider. **Unverified** that `besideCaller` works across providers. |
+| SPAWN_SUCCESSOR | `spawn_session`: `besideCaller: true`, `reporting: "none"`, explicit model and `effortLevel`; no `useWorktree` or `isolated`. It shares the worktree your chat *started* in (`worktreeMode: "existing"`), not one you made or `cd`'d into. Pick the model from `ai_list_models`: another provider's model is how a play switches provider. **Unverified** that `besideCaller` works across providers. |
 | MESSAGE_PLAYER | `send_prompt` (`messageKind: "status"` for a report) |
 | CHECK_PLAYER | `get_session_status`, `get_session_summary`, `list_spawned_sessions` |
 | SET_MY_PHASE | `update_session_meta` (no id; for your own chat). `update_session_board` changes *another* session and needs its id. A player sets `phase: "complete"` after landing (the human's "land it" is the approval). The QB checks each landed play's session with `get_session_status` and sets `complete` through `update_session_board` if the player did not. |
@@ -17,6 +17,7 @@ Maps Play Caller's abstract operations to Nimbalyst tools. Several are deferred:
 | READ_USAGE | **Unverified.** No on-demand usage tool found. Agents are *told*: a notice appeared at about 75% ("usage hit 75%") and an auto-pause plugin fired at 90 to 92% of the 5-hour budget, naming a handoff path. Treat those notices as the signal. If one is in your context, trust it; if you know another source (a tool, a status line, a file), record it here. Otherwise count running chats and model mix and ask the human. |
 
 ## Known friction
+- A Codex chat could not write outside its worktree. **Unverified** whether that includes the main checkout's `scratch/reports/` (handoff, process note); if so, the human must allow that path or move the file.
 - Nimbalyst creates worktrees under `<repo>_worktrees/<name>` on `worktree/*` branches, not in a repo-chosen folder. Players branch `<type>/<ID>-<name>` inside them and never push `worktree/*`. Say who removes the worktree after merge.
 - Usage auto-pause can hit a play mid-run. Put any pending question in chat before stopping.
 - Players cannot see images shown with `display_to_user`; they must `Read` the files.
