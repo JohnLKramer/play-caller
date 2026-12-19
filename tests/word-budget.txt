@@ -4,5 +4,5 @@
 # unit          ceiling  files (paths under skills/; "descriptions" = every skill's frontmatter description)
 descriptions    385      descriptions
 player          1830     running-a-play/SKILL.md play-caller/platforms/nimbalyst.md
-qb               4770     play-caller/SKILL.md play-caller/platforms/nimbalyst.md writing-a-playbook/SKILL.md briefing-a-player/SKILL.md watching-usage/SKILL.md play-caller/reference/models-and-modes.md
+qb               4880     play-caller/SKILL.md play-caller/platforms/nimbalyst.md writing-a-playbook/SKILL.md briefing-a-player/SKILL.md watching-usage/SKILL.md play-caller/reference/models-and-modes.md
 qb-handover     450      substituting-a-qb/SKILL.md

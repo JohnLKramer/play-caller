@@ -3,7 +3,18 @@
 **Status: untested guesses; only the Sonnet build was verified.** A player chat on Nimbalyst can spawn subagents (confirmed by the human). The thresholds below are untested. Record model and token cost per play in each player's process assessment, then decide from numbers.
 
 ## Model
-**Default: a mid-model session (Sonnet).** It handles most plays well: measuring, research, logic with tests, copy, audit synthesis, a rebase or merge ("land it"), and the QB itself. Upgrade to the strongest model (Opus) only when a trigger below fires. Never go above Opus unless the human asks. Set the model explicitly on every spawn.
+Everything below speaks in tiers. Read the model for a provider off this table, and pick the exact id from the platform's model list (`ai_list_models` on Nimbalyst).
+
+| Tier | Claude | OpenAI |
+|---|---|---|
+| ceiling (only when the human asks) | Fable | Astra |
+| strongest | Opus | Sol |
+| mid (default) | Sonnet | Terra |
+| light | Haiku | Luna |
+
+Light is for nothing the triggers below cover; use it only when the human names it. Whether an OpenAI session can delegate to a stronger OpenAI subagent is unverified; if it cannot, take the "native strongest-model session" shape below.
+
+**Default: a mid-tier session.** It handles most plays well: measuring, research, logic with tests, copy, audit synthesis, a rebase or merge ("land it"), and the QB itself. Upgrade to the strongest tier only when a trigger below fires. Never go above it unless the human asks. A handoff to another provider keeps the tier (`substituting-a-player`). Set the model explicitly on every spawn.
 
 ### Upgrade triggers (any one)
 1. **Visual or taste work with no options step after it:** look decisions, layout, sprites, colors, zone maps, anything judged by eye. Mid is weak here, and rework costs more than the upgrade.
