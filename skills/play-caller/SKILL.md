@@ -36,7 +36,7 @@ Needs a platform that can start separate agent chats. Platform tool names live i
 
 After landings, `collating-process-feedback` gathers the players' process notes into one untracked document and marks the plays. When a player lands from a worktree, remove the worktree yourself; it cannot remove its own.
 
-A player may hand its play to a fresh chat (`substituting-a-player`); that is not a new play.
+A player may hand its play to a fresh chat (`substituting-a-player`); that is not a new play. A QB may hand the drive to a fresh QB, on another provider if its own is out (`substituting-a-qb`).
 
 Optional: `running-a-dispatch-loop` to start ready plays on a timer.
 
@@ -52,6 +52,7 @@ Ask the human, in chat, before proceeding, for: a change to a settled decision, 
 ## Rules for the QB
 - Facts in a brief come from the code at HEAD, not the decision log. Date the check.
 - Status is derived (sessions, PRs). Never mark `done` without a merged PR, except an audit (the human has read its report) or an `external` play (the human says so).
+- Re-read the status file's QB line before each status write or snap. If it does not name you, a newer QB has the drive: stop writing and tell the human.
 - One status file, one format (`writing-a-playbook`). Do not invent side files.
 - The human may answer "I'm away, do whatever": that is not merge permission.
 

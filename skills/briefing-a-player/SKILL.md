@@ -43,5 +43,14 @@ Land it:         Follow running-a-play. Nothing merges until the human says "lan
 - Name screen shapes (phone portrait, tablet landscape), not pixel widths.
 - Spawn with an isolated chat, its own working copy, an explicit model, and a short title `<ID> <name>`.
 
+## Relaunching on another provider
+For a paused play whose provider is out. In-progress work matters more than a clean tree; some context will be lost, and the brief says so.
+1. CHECK_PLAYER: the old session has stopped.
+2. In the play's worktree, read `git status`. If dirty, stage the files by name (anything that looks like a secret or junk stays out), commit `wip: <ID> unreviewed edits from paused player`, and push to the play's branch. Never force-push; if the push or a hook fails, tell the human and stop.
+3. If the newest handoff predates those edits or none exists, write the next `<ID>-handoff-<n>.md` (`substituting-a-player` for `n`) with State: the worktree is retired and the successor works where its chat starts; branch, PR, WIP commit; `git show --stat` of what changed since; the intent of the WIP edits is unknown.
+4. Copy each untracked file you left out of the commit to `<main checkout>/scratch/reports/<ID>-left-behind/` (untracked) and list them in the handoff's State. Then `git worktree remove --force <old worktree>`. The branch stays. If the copy or the remove fails, tell the human and stop.
+5. SPAWN_PLAYER on the other provider (model at the dead player's tier), title `<ID> <name> (cont. <n>)`. Previous run: the old session id, why it stopped, the handoff path, the WIP commit, "run `git fetch` and `git switch <branch>`; do not create a branch". Model: provider and model.
+6. Status row: Session becomes the new id, `paused` becomes `running`. Tell the human: context was lost and the WIP is unverified.
+
 ## After spawning
 Write the session id into the status table immediately, before any other step. If the spawn fails or returns no id, stop, tell the human, and do not mark the play started.
