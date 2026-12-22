@@ -51,7 +51,7 @@ Play Caller captures that process as skills so the next drive starts from the le
 | `running-a-play` | Player | Judgment dial, asking in chat, finishing, process assessment |
 | `substituting-a-player` | Player | Hand a play to a fresh chat mid-play, on the same or another model provider, and back again: numbered handoffs, successor in the same worktree, status row and QB told |
 | `substituting-a-qb` | QB | Hand the drive to a fresh QB, or take it over from one that ran out of tokens: QB line as the single-writer lock, state rebuilt from sessions and PRs, running players told |
-| `being-the-head-coach` | Head coach chat | The one chat the human talks to: answers status, routes changes (message a running player, edit a not-started play, follow-up for a done one), finds QBs and players, hands off when its context is long |
+| `head-coach` | Head coach chat | The one chat the human talks to: answers status, routes changes (message a running player, edit a not-started play, follow-up for a done one), finds QBs and players, hands off when its context is long |
 | `migrating-a-playbook` | QB | Convert an existing playbook and status file to the current format, keeping originals until accepted |
 | `collating-process-feedback` | QB | Gather landed plays' process notes into one untracked document, mark the plays, delete the notes |
 | `running-a-dispatch-loop` | QB | Opt-in timer dispatch (untested) |
