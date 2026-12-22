@@ -12,6 +12,8 @@ Maps Play Caller's abstract operations to Nimbalyst tools. Several are deferred:
 | ASK_HUMAN | `PromptForUserInput` or `AskUserQuestion` in the chat. Images first, then the one-line ask with full `file://` URLs. |
 | NOTIFY_HUMAN | `notify_user`. Suppressed with `skippedReason: app_focused` when the app is in front: never the only channel for a question. |
 | WAKE_LATER | `ScheduleWakeup` (dynamic `/loop`) or `schedule_wakeup`. |
+| LIST_SESSIONS | `list_recent_sessions` (`query`, `searchField: "title"`, `limit`). |
+| NAME_MY_CHAT | `update_session_meta` `name`. |
 | MY_SESSION_ID | `list_recent_sessions` (limit 5): the row marked `[CURRENT]`. |
 | SESSION_LINK | `nimbalyst://console/app/cite/{session}/prompt/open`: a citation link; the app opens the cited chat and ignores the tail. **Unverified** that the chat opens (the app's link handler receives it); the page shows the id beside the link either way. |
 | READ_USAGE | **Unverified.** No on-demand usage tool found. Agents are *told*: a notice appeared at about 75% ("usage hit 75%") and an auto-pause plugin fired at 90 to 92% of the 5-hour budget, naming a handoff path. Treat those notices as the signal. If one is in your context, trust it; if you know another source (a tool, a status line, a file), record it here. Otherwise count running chats and model mix and ask the human. |

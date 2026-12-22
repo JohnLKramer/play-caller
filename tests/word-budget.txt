@@ -2,7 +2,8 @@
 # goes over its ceiling. Raising one is a deliberate edit to this file; say why in the PR.
 #
 # unit          ceiling  files (paths under skills/; "descriptions" = every skill's frontmatter description)
-descriptions    385      descriptions
-player          1830     running-a-play/SKILL.md play-caller/platforms/nimbalyst.md
-qb               4880     play-caller/SKILL.md play-caller/platforms/nimbalyst.md writing-a-playbook/SKILL.md briefing-a-player/SKILL.md watching-usage/SKILL.md play-caller/reference/models-and-modes.md
+descriptions    411      descriptions
+player          1900     running-a-play/SKILL.md play-caller/platforms/nimbalyst.md
+qb               4915     play-caller/SKILL.md play-caller/platforms/nimbalyst.md writing-a-playbook/SKILL.md briefing-a-player/SKILL.md watching-usage/SKILL.md play-caller/reference/models-and-modes.md
 qb-handover     450      substituting-a-qb/SKILL.md
+head-coach      1050    being-the-head-coach/SKILL.md play-caller/platforms/nimbalyst.md

@@ -17,7 +17,7 @@ A fresh player takes over your play: same branch, PR and working copy. It can ru
 1. **Known state:** finish or back out the edit in hand; commit and push to the play's branch.
 2. **Handoff** at `<main checkout>/scratch/reports/<ID>-handoff-<n>.md` (untracked), `n` = the number of existing `<ID>-handoff-*.md` files + 1 (1 for the first player's). Never overwrite an earlier one. Sections:
    - **State:** the play's worktree (absolute path, from `git rev-parse --show-toplevel`), branch, PR, commit, what is left, in order.
-   - **The human's words:** every preference and decision from this chat, one line each, quoted, including any provider choice and any "land it". Changing one is an ask.
+   - **The human's words:** every preference and decision from this chat, including changes the head coach or QB relayed, one line each, quoted, including any provider choice and any "land it". Changing one is an ask.
    - **Dead ends:** what failed and why.
    - **Tools:** commands that build or check the work; untracked files.
    - **Open:** questions waiting on the human; the successor asks them first.

@@ -39,6 +39,7 @@ Do not stop for anything the dial lets you decide.
 - A play that replaces a placeholder owns every line that described it: before you finish, grep the requirements, maps and file header comments for the old wording and update or list each hit.
 - Test scripts assert on ids and states, not on copy or position, and wait for a state to clear instead of a fixed delay. A test-side mistake reads as a product bug, so suspect the script first.
 - Say what you could not verify (a real device, a real finger, a browser you do not have). Do not rate a risk you could not observe as low.
+- **A change to your play from the head coach or QB:** reply with what you changed. If you accept it, write it into your play's text in the playbook. If you cannot write the playbook, end the reply "could not write the playbook" so the QB does. If you decline or take only part of it, the reply says why and the playbook text stays as it is.
 - Delegating to a stronger-model subagent: batch every question into one call before your first fix.
 
 ## Finish
