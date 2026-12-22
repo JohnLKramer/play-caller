@@ -29,7 +29,7 @@ Needs a platform that can start separate agent chats. Platform tool names live i
 3. **Check usage** before each snap (`watching-usage`). Cap running chats at 4 unless the playbook sets its own cap; `watching-usage` and the dispatch loop use this cap.
 4. **Call the play:** write the brief (**REQUIRED SUB-SKILL:** `briefing-a-player`), then SPAWN_PLAYER with model chosen per `reference/models-and-modes.md`.
 5. **Record the snap** in the status table (session id, status) before doing anything else.
-6. **Regenerate the status page** after every status write: `python3 scripts/status-page.py <status file> --out <untracked path>/status.html --session-link '<SESSION_LINK>'`. If it lists format problems (exit 2), fix the status file before the next snap. Give the human the page's `file://` URL once.
+6. **Regenerate the page** after every status write: `python3 scripts/status-page.py <status file> --out <untracked path>/status.html --session-link '<SESSION_LINK>'` (`--no-session-link` if none). If it lists format problems (exit 2), fix the status file before the next snap. Give the human the page's `file://` URL once.
 7. **Read the field:** when a player finishes or huddles, update status from sessions and PRs, not memory. Batch huddles into one prompt with recommended defaults.
 8. **Audible when the facts change:** a player may add a play; you set its dependencies. Re-check hot spots (shared files) and owners.
 9. **Land the drive** (below), then the final audit play, then touchdown.
@@ -53,6 +53,7 @@ Ask the human, in chat, before proceeding, for: a change to a settled decision, 
 - Facts in a brief come from the code at HEAD, not the decision log. Date the check.
 - Status is derived (sessions, PRs). Never mark `done` without a merged PR, except an audit (the human has read its report) or an `external` play (the human says so).
 - Re-read the status file's QB line before each status write or snap. If it does not name you, a newer QB has the drive: stop writing and tell the human.
+- A player's reply that ends "could not write the playbook": edit that play's text to match the reply, now.
 - One status file, one format (`writing-a-playbook`). Do not invent side files.
 - The human may answer "I'm away, do whatever": that is not merge permission.
 
