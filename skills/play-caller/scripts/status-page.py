@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render a Play Caller status file as one static HTML page, listing any format problems.
 
-Usage: python3 status-page.py <status.md> --out <page.html> [--session-link URL] [--pr-link URL]
+Usage: python3 status-page.py <status.md> --out <page.html> (--session-link URL | --no-session-link) [--pr-link URL]
 
 --session-link and --pr-link are templates: {session} and {pr} are replaced by a session id
 or PR number found in a cell. Without them, ids and numbers are shown as text. The page
@@ -301,8 +301,15 @@ def main():
     ap.add_argument("status")
     ap.add_argument("--out", required=True)
     ap.add_argument("--session-link", default="")
+    ap.add_argument("--no-session-link", action="store_true",
+                    help="platform has no chat link; the page shows session ids only")
     ap.add_argument("--pr-link", default="")
     a = ap.parse_args()
+    if not a.session_link and not a.no_session_link:
+        print("status-page: no --session-link. Pass the adapter's SESSION_LINK template as is, or "
+              "--no-session-link if the platform has none; a page without chat links is not what the human expects",
+              file=sys.stderr)
+        return 1
     for flag, tpl, key in (("--session-link", a.session_link, "{session}"), ("--pr-link", a.pr_link, "{pr}")):
         if tpl and key not in tpl:
             print(f"status-page: {flag} must contain {key}, the placeholder each row's value replaces "

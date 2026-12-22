@@ -68,4 +68,12 @@ set +e; python3 "$script" "$fx/status-good.md" --out "$tmp/tpl.html" \
 [[ $rc == 1 && ! -e "$tmp/tpl.html" ]] || die "session link with no {session}: exit $rc, expected 1 and no page"
 grep -qF 'must contain {session}' "$tmp/err" || die "session link with no {session}: message missing"
 
+# No session-link template and no explicit opt-out: refuse, so a page never silently ships without chat links.
+set +e; python3 "$script" "$fx/status-good.md" --out "$tmp/nolink.html" 2>"$tmp/err"; rc=$?; set -e
+[[ $rc == 1 && ! -e "$tmp/nolink.html" ]] || die "no --session-link: exit $rc, expected 1 and no page"
+grep -qF -- '--no-session-link' "$tmp/err" || die "no --session-link: message does not name the opt-out"
+python3 "$script" "$fx/status-good.md" --out "$tmp/optout.html" --no-session-link >/dev/null 2>&1 \
+  || die "--no-session-link: expected a page"
+grep -qF 'href="app:' "$tmp/optout.html" && die "--no-session-link: page has session links"
+
 echo "status-page-check: ok"
