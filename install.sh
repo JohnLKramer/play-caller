@@ -87,6 +87,15 @@ for harness in "${requested[@]}"; do
     ln -s "$src" "$dest"
     echo "linked  $name -> $dest"
   done
+
+  # A skill renamed or deleted here leaves a dangling link behind. Remove only links that point into
+  # this repo's skills/ and no longer resolve; any other link, live or dangling, is not ours.
+  for entry in "$target_dir"/*; do
+    [[ -L "$entry" && ! -e "$entry" ]] || continue
+    case "$(readlink "$entry")" in
+      "$repo"/skills/*) rm "$entry"; echo "removed $(basename "$entry") (stale link to a skill that no longer exists)" ;;
+    esac
+  done
 done
 
 if (( fails > 0 )); then

@@ -61,6 +61,18 @@ out="$(install "$h" claude 2>&1)" || status=$?
 grep -q 'SKIP    play-caller' <<<"$out" || die "conflict was not reported"
 [[ -L "$h/.claude/skills/running-a-play" ]] || die "other skills were not linked past the conflict"
 
+# 7. A link into this repo whose skill no longer exists is removed; nothing else is touched.
+h="$tmp/stale"; mkdir -p "$h/.claude/skills" "$h/elsewhere"
+ln -s "$repo/skills/renamed-away" "$h/.claude/skills/renamed-away"      # stale: ours, target gone
+ln -s "$h/gone" "$h/.claude/skills/someone-elses"                       # dangling, not ours
+ln -s "$h/elsewhere" "$h/.claude/skills/live-other"                     # live, not ours
+out="$(install "$h" claude)"
+[[ ! -L "$h/.claude/skills/renamed-away" ]] || die "stale link into this repo was not removed"
+grep -q 'removed renamed-away' <<<"$out" || die "stale link removal was not reported"
+[[ -L "$h/.claude/skills/someone-elses" ]] || die "a dangling link that is not ours was removed"
+[[ -L "$h/.claude/skills/live-other" ]] || die "a live link that is not ours was removed"
+assert_linked "$h/.claude/skills"
+
 # 6. muse and unknown names are refused.
 for bad in muse nonesuch; do
   if install "$tmp/one" "$bad" >/dev/null 2>&1; then die "'$bad' was accepted"; fi

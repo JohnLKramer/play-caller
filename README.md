@@ -28,7 +28,7 @@ Symlinks each folder under `skills/` into the harness's user-level skills direct
 
 Only Claude is exercised against a real install. The rest are tested against a throwaway `HOME`, so a wrong path in the table is a one-line fix in `install.sh`.
 
-Re-running is safe. A skill that already resolves to this repo is reported as `already linked`, however it got there: this script's link, another link to the same place, or a skills directory that is itself a link (to `skills/` here, or to a shared directory several tools use). Two harnesses that share a directory are linked once. If a name is taken by something else, that skill is skipped with a message, the rest still link, and the script exits 1.
+Re-running is safe. A skill that already resolves to this repo is reported as `already linked`, however it got there: this script's link, another link to the same place, or a skills directory that is itself a link (to `skills/` here, or to a shared directory several tools use). Two harnesses that share a directory are linked once. It also removes a link into this repo's `skills/` whose skill no longer exists (after a rename or deletion); a link to anything else, live or dangling, is left alone. If a name is taken by something else, that skill is skipped with a message, the rest still link, and the script exits 1.
 
 Per-project instead of global: link into the project's `.claude/skills/` (here `.claude` is a symlink to `.agents`).
 
