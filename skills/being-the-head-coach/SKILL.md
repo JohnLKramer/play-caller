@@ -28,7 +28,9 @@ Every message to a player or QB says: the human's words, which play, and "reply 
 Read the status file, then CHECK_PLAYER for each running play. Report per play: status, last activity, blocker, PR. Say which parts you did not check.
 
 ## Context
-Everything you know is in the playbook, status files and sessions, so a fresh head coach rebuilds it. Compact in place first. Hand off when you have already compacted twice, or the human moves to a different drive: SPAWN_SUCCESSOR with the same chat name "Head Coach", prompt "Read the status files, list the QBs and running players, then ask the human what's next." Then SET_MY_PHASE `complete`. One head coach is live at a time.
+The playbook, status files and sessions you can reread. What the human told you only in chat you cannot: preferences, priorities, bans, nicknames. When the human gives one, append it, quoted, one line, to `<main checkout>/scratch/head-coach.md` (untracked) before you act on it.
+
+Compact in place first, then reread that file. Hand off when you have already compacted twice, or the human moves to a different drive: SPAWN_SUCCESSOR with the same chat name "Head Coach", prompt "Read scratch/head-coach.md, then the status files, list the QBs and running players, then ask the human what's next." Then SET_MY_PHASE `complete`. One head coach is live at a time.
 
 ## Red flags
 | Thought | Reality |
