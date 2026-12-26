@@ -26,7 +26,7 @@ Verification:    <shared tools by path ("extend, don't copy"), shapes/targets, h
 Cycle:           <which of brainstorm/spec/plan this type skips>
 Branch/PR:       <branch name pattern, where the PR goes, report path, and the absolute path for the process assessment (untracked, in the main checkout)>
 Environment:     <shell quirks the player will hit (sed flavor, missing `timeout`), and the absolute path of the working copy>
-Model:           <set explicitly on spawn: session model, any subagent delegation, and the trigger (see the play-caller skill's reference/models-and-modes.md)>
+Model:           <explicit model and effort for the session and any delegation, per the play-caller skill's reference/models-and-modes.md>
 Land it:         Follow running-a-play. Nothing merges until the human says "land it" for this PR.
 ```
 
@@ -49,7 +49,7 @@ For a paused play whose provider is out. In-progress work matters more than a cl
 2. In the play's worktree, read `git status`. If dirty, stage the files by name (anything that looks like a secret or junk stays out), commit `wip: <ID> unreviewed edits from paused player`, and push to the play's branch. Never force-push; if the push or a hook fails, tell the human and stop.
 3. If the newest handoff predates those edits or none exists, write the next `<ID>-handoff-<n>.md` (`substituting-a-player` for `n`) with State: the worktree is retired and the successor works where its chat starts; branch, PR, WIP commit; `git show --stat` of what changed since; the intent of the WIP edits is unknown.
 4. Copy each untracked file you left out of the commit to `<main checkout>/scratch/reports/<ID>-left-behind/` (untracked) and list them in the handoff's State. Then `git worktree remove --force <old worktree>`. The branch stays. If the copy or the remove fails, tell the human and stop.
-5. SPAWN_PLAYER on the other provider (model at the dead player's tier), title `<ID> <name> (cont. <n>)`. Previous run: the old session id, why it stopped, the handoff path, the WIP commit, "run `git fetch` and `git switch <branch>`; do not create a branch". Model: provider and model.
+5. SPAWN_PLAYER with the target provider's policy, title `<ID> <name> (cont. <n>)`. Previous run: the old session id, why it stopped, the handoff path, the WIP commit, "run `git fetch` and `git switch <branch>`; do not create a branch". Model: provider, model, and effort.
 6. Status row: Session becomes the new id, `paused` becomes `running`. Tell the human: context was lost and the WIP is unverified.
 
 ## After spawning

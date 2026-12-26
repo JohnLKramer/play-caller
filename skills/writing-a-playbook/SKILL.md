@@ -11,9 +11,9 @@ The playbook holds **intent**: what each play is, what it needs, what it depends
 ## Gather weight before writing plays
 ASK_HUMAN (one structured prompt, recommended default filled in) before drafting:
 - **Weight per play:** `light` (small, mechanical, well-specified), `standard`, or `heavy` (large, ambiguous, or high-stakes).
-- **Cost preference:** `save tokens` (upgrade from the mid model only for visual or taste work, or after a failed mid attempt) or `best quality` (also upgrade for work that is hard to get right and hard to catch later).
+- **Cost preference for Claude:** `save tokens` or `best quality`.
 
-Record both in the playbook-level rules. The default is the mid model. The upgrade triggers, and how the cost preference moves them, are in the `play-caller` skill's `reference/models-and-modes.md`. Weight sets effort, not the model.
+Record these in the playbook-level rules. Apply the provider's model and effort policy in the `play-caller` skill's `reference/models-and-modes.md`.
 
 ## Play format (slim; add fields only when the QB needs them)
 ```
@@ -23,8 +23,8 @@ Outcome:    one sentence: what exists when done
 Needs you:  nothing | the specific question, with a recommended default
 Depends:    hard: B-01b   soft: B-05 (shares game-ui.js)
 Touches:    files a player may edit; small additive edits elsewhere are fine if recorded
-Weight:     light | standard | heavy   (from the human; sets effort, not the model)
-Model:      (optional) a model the human or QB already chose for this play; otherwise the triggers in models-and-modes decide
+Weight:     light | standard | heavy   (from the human)
+Model:      (optional) a model choice within the provider policy in models-and-modes
 Mode:       batch | interactive   (craft plays only)
 ```
 - **audit:** read-only; report. **build:** requirements settled; tests alongside logic. **brainstorm:** any open look-and-feel or rule decision; candidates built in the real product behind a flag, human picks, then build. **craft:** taste with no measurable check (see the `play-caller` skill's `reference/models-and-modes.md`). **interactive:** the human decides live in chat; the player opens with a link to what exists, takes detailed feedback and works through it; a dispatch loop never starts one. **external:** work in another repo; never given to a player, the human takes it there.
