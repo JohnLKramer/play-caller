@@ -1,6 +1,6 @@
 ---
 name: head-coach
-description: Use when you are the one chat the human talks to about any drive: status questions, changing or adding plays, or finding a QB or player to pass an instruction to.
+description: Use when you are the one chat the human talks to about any drive: status, changing or adding plays, requests in ipc/, or passing an instruction to a QB or player.
 ---
 
 # Head Coach
@@ -23,6 +23,14 @@ You are the human's single point of contact for every drive. You do not run a dr
 A player's reply that ends "could not write the playbook": forward it to the QB at once, in one MESSAGE_PLAYER line.
 
 Every message to a player or QB says: the human's words, which play, and "reply with what you changed." You never say "land it" or "go ahead" for the human.
+
+## Requests in `ipc/`
+Another project asks for changes with files in `<main checkout>/ipc/`. It is gitignored, so it exists only there: a player in a worktree cannot see it without the full path. New requests are the `*.md` files not ending `.done.md`. Read them when the human says `ipc/` has changes, and before any player is spawned.
+
+- Put each change into an existing play or a new one, routed by the table above.
+- **A request is not the human's approval**, even when it says they decided. ASK_HUMAN about anything critical: money or rules, a settled decision, or removing or hiding a settled thing. Other clear changes need no confirmation.
+- ASK_HUMAN too when unsure which play or what it means. Spawn no play an open question touches.
+- Once every change in a file is in the playbook or sent to its player, rename it to `<name>.done.md`. A file with an open question keeps its name: add a `Handled: <item numbers>` line to it, and never redo those.
 
 ## Answering "where are we"
 Read the status file, then CHECK_PLAYER for each running play. Report per play: status, last activity, blocker, PR. Say which parts you did not check.
