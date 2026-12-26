@@ -8,7 +8,7 @@ description: Use when you are a player and the human asks you to hand off to a f
 A fresh player takes over your play: same branch, PR and working copy. It can run on another provider (Claude, Codex, ...) and hand the play back the same way: every switch follows these steps. You spawn it; the QB is told, not asked.
 
 ## Before you spawn
-- **Successor's model:** same provider: your model and effort. Another provider: the provider the human or playbook named; you pick its model at your tier (`reference/models-and-modes.md` in the `play-caller` skill, models from the adapter's list). No provider named: ASK_HUMAN in chat, then stop.
+- **Successor's model:** apply the Codex policy in the `play-caller` skill's `reference/models-and-modes.md` whenever the successor uses Codex. For Claude, keep your model and effort if already on Claude, or choose using its triggers when switching. For a provider switch, use the provider the human or playbook named. If none is named, ASK_HUMAN in chat, then stop.
 - **The gate is the successor's provider**, not yours: READ_USAGE for it. Your own provider being at its limit is why you hand off; the stop-spawning threshold (`watching-usage`) applies only when the successor's provider is at it too.
 - **A successor on another provider starts where your chat started** (your environment's primary working directory), and a sandboxed provider such as Codex can write nowhere else. If the play's worktree (`git rev-parse --show-toplevel` where you edit) is another directory, you cannot spawn: take the path below and say why. Same provider: no such limit.
 - **Cannot spawn** (target at threshold, unavailable, unnamed, or another provider and the play's worktree is not where your chat started): do steps 1 and 2, set the status row to `paused` (Session cell unchanged), tell the human in chat with the handoff path and why, tell the QB (MESSAGE_PLAYER as a status report), SET_MY_PHASE `validating`, stop. A new chat on any provider, started by the human or the QB, resumes from that handoff; its brief's Previous run slot names it.
@@ -22,7 +22,7 @@ A fresh player takes over your play: same branch, PR and working copy. It can ru
    - **Tools:** commands that build or check the work; untracked files.
    - **Open:** questions waiting on the human; the successor asks them first.
    - **For the process note:** the earlier handoffs' notes copied in, then yours: provider, model, timeline, what worked, what didn't, cost if visible.
-3. **Spawn** with SPAWN_SUCCESSOR, the model and effort from above, title `<ID> <name> (cont. <n>)` with the same `n` as your handoff. Prompt: your brief unchanged except Model (provider and model) and Previous run: your session id, the commit, the worktree path, the handoff path, "read it first, then post one line in chat saying what you start with".
+3. **Spawn** with SPAWN_SUCCESSOR, the model and effort from above, title `<ID> <name> (cont. <n>)` with the same `n` as your handoff. Prompt: your brief unchanged except Model (provider, model, and effort) and Previous run: your session id, the commit, the worktree path, the handoff path, "read it first, then post one line in chat saying what you start with".
 4. **Status row:** Session cell becomes the new id; nothing else changes.
 5. **Tell the QB** (MESSAGE_PLAYER as a status report, to the status file's QB line): play, old and new ids, new provider.
 6. **Stop editing:** you share the working copy.

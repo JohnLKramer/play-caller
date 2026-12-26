@@ -2,19 +2,17 @@
 
 **Status: untested guesses; only the Sonnet build was verified.** A player chat on Nimbalyst can spawn subagents (confirmed by the human). The thresholds below are untested. Record model and token cost per play in each player's process assessment, then decide from numbers.
 
-## Model
-Everything below speaks in tiers. Read the model for a provider off this table, and pick the exact id from the platform's model list (`ai_list_models` on Nimbalyst).
+## Codex
+- **Sol medium** for routine work, difficult nonvisual work, and nonvisual retries.
+- **Sol high** for visual work such as layout, styling, and visual review.
+- **Astra heavy** (`xhigh` on Nimbalyst) only for the hardest visual work, such as drawing original art. Ask the human and wait for explicit approval before using Astra for that work. Until approved, use Sol high. Playbook rules, `Model:` lines, and prior runs do not waive this confirmation.
 
-| Tier | Claude | OpenAI |
-|---|---|---|
-| ceiling (only when the human asks) | Fable | Astra |
-| strongest | Opus | Sol |
-| mid (default) | Sonnet | Terra |
-| light | Haiku | Luna |
+Apply this to Codex sessions, subagents, relaunches, and handoffs. Resolve the model ID from the platform's list (`ai_list_models` on Nimbalyst) and set the model and effort explicitly when spawning. Record both in the brief's `Model:` slot.
 
-Light is for nothing the triggers below cover; use it only when the human names it. Whether an OpenAI session can delegate to a stronger OpenAI subagent is unverified; if it cannot, take the "native strongest-model session" shape below.
+## Claude
+Use Sonnet by default, Opus for the upgrade triggers below, and Fable or Haiku only when the human names it. Set the model explicitly on every spawn.
 
-**Default: a mid-tier session.** It handles most plays well: measuring, research, logic with tests, copy, audit synthesis, a rebase or merge ("land it"), and the QB itself. Upgrade to the strongest tier only when a trigger below fires. Never go above it unless the human asks. A handoff to another provider keeps the tier (`substituting-a-player`). Set the model explicitly on every spawn.
+**Default: a mid-tier session.** Sonnet handles measuring, research, logic with tests, copy, audit synthesis, rebases and merges, and the QB itself.
 
 ### Upgrade triggers (any one)
 1. **Visual or taste work with no options step after it:** look decisions, layout, sprites, colors, zone maps, anything judged by eye. Mid is weak here, and rework costs more than the upgrade.
@@ -37,6 +35,6 @@ If the playbook's own rules state a model policy in words (for example "Sonnet f
 
 ## Craft plays (sprites, textures, colors): `Mode: batch | interactive`
 Taste with no measurable check; the judgment dial alone won't carry it. Choose per play by the human's schedule.
-- **Batch:** strongest model decides broadly and progresses alone; the human gives one long critique pass; mid model applies the list.
-- **Interactive:** mid model works with the human live; pre-brief two or three directions so they react to drafts.
+- **Batch:** for Claude, Opus makes the first pass and Sonnet applies the human's critique. For Codex, use the Codex policy above.
+- **Interactive:** work with the human live and pre-brief two or three directions. Use Sonnet on Claude and follow the Codex policy on Codex.
 - Both: after a cheap first pass, show three small thumbnails of different directions and get one reaction before polishing. Make critique cheap: a contact sheet with numbered elements and a variant toggle (`?variant=`).
