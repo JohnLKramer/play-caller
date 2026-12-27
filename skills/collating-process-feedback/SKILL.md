@@ -1,12 +1,12 @@
 ---
 name: collating-process-feedback
-description: Use when you are the quarterback and landed plays have left process assessment notes (`<ID>-process.md`) that have not been gathered yet, when the human asks to collate, roll up or review feedback from the plays, or after a drive or a batch of merges.
+description: Use when landed plays have left process assessment notes (`<ID>-process.md`) that have not been gathered yet, when the human asks to collate, roll up or review feedback from the plays, or after a drive or a batch of merges.
 ---
 
 # Collating Process Feedback
 
 ## Overview
-Each landed play leaves a process note. This skill moves their content into one untracked collation, marks the plays so nothing is collected twice, and deletes the notes. The collation is the input for improving the framework: evaluate it, keep what applies to any project, leave project-specific items in it.
+The head coach spawns a chat for this job. Each landed play leaves a process note. This skill moves their content into one untracked collation, marks the plays so nothing is collected twice, and deletes the notes. The collation is the input for improving the framework: evaluate it, keep what applies to any project, leave project-specific items in it.
 
 ## Steps (in this order; a failed step stops the run)
 1. **Find open plays:** rows in the status file whose Status starts with `done` and does not contain `feedback collected`. Running, paused and parked plays are left alone, even if a draft note exists.

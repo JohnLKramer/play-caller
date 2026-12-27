@@ -1,12 +1,12 @@
 ---
 name: migrating-a-playbook
-description: Use when you are the quarterback and a playbook or status file was written before the current Play Caller format, when plays lack Weight or one-field-per-line cards, when the status table is missing or has other columns, or when the human asks to update, convert or migrate an existing playbook or roadmap.
+description: Use when a playbook or status file was written before the current Play Caller format, when plays lack Weight or one-field-per-line cards, when the status table is missing or has other columns, or when the human asks to update, convert or migrate an existing playbook or roadmap.
 ---
 
 # Migrating a Playbook
 
 ## Overview
-Bring an existing playbook and its status file into the current format (`writing-a-playbook`) without changing what the plays mean. The result is a new pair of files; the originals stay untouched until the human accepts it. Facts come from the old files, sessions and PRs; anything you cannot establish is marked, never guessed.
+The head coach spawns a chat for this job. Bring an existing playbook and its status file into the current format (`writing-a-playbook`) without changing what the plays mean. The result is a new pair of files; the originals stay untouched until the human accepts it. Facts come from the old files, sessions and PRs; anything you cannot establish is marked, never guessed.
 
 ## Steps
 1. **Read both old files and the format.** Read `writing-a-playbook` for the target. Note where the old files differ.
