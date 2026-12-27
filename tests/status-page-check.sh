@@ -16,14 +16,16 @@ python3 "$script" "$fx/status-good.md" --out "$tmp/good.html" \
 [[ ! -s "$tmp/err" ]] || die "good fixture reported problems: $(cat "$tmp/err")"
 page="$(cat "$tmp/good.html")"
 for want in \
-  'app://session/44444444-dddd-4000-8000-000000000004' \
-  'app://session/11111111-aaaa-4000-8000-000000000001' \
   'app://session/33333333-cccc-4000-8000-000000000003' \
   'https://example.test/pull/12' \
   'class="needs">pick a look (images)' \
   'needs you: 1'; do
   grep -qF "$want" <<<"$page" || die "good page lacks: $want"
 done
+# Old status files still carry QB lines; they are ignored.
+grep -qF '<td>QB</td>' <<<"$page" && die "page still has a QB row"
+grep -qF '11111111-aaaa-4000-8000-000000000001' <<<"$page" && die "QB line not ignored"
+grep -qF '44444444-dddd-4000-8000-000000000004' <<<"$page" && die "drive's QB line not ignored"
 # The on-the-field table lists running and paused plays, not done ones.
 field="$(sed -n '/On the field/,/<\/table>/p' "$tmp/good.html")"
 grep -qF 'L-01' <<<"$field" || die "paused play missing from On the field"
@@ -54,11 +56,16 @@ check_flagged status-messy.md "table before any '## <drive>' heading"
 for want in "header is not the standard" "item M-01 also on line" "cells, expected 6" "blank or text line inside a table"; do
   grep -qF "$want" "$tmp/err" || die "status-messy.md: expected '$want'"
 done
-has 'app://session/77777777-aaaa-4000-8000-000000000007'   # QB id found in a looser QB line
 has 'app://session/99999999-cccc-4000-8000-000000000009'   # every id in a Session cell is linked
 has 'https://example.test/pull/4'                          # every PR number is linked
 has 'class="s running">**running**'                         # status read through markdown emphasis
 has 'none | spare cell'                                    # spare cells kept in the last column
+
+# A QB line between two rows is not a break in the table.
+awk '{ print } /^\| C-01 /{ print "QB: (no id)" }' "$fx/status-good.md" >"$tmp/qb-in-table.md"
+python3 "$script" "$tmp/qb-in-table.md" --out "$tmp/qb.html" --no-session-link >/dev/null 2>"$tmp/err" \
+  || die "QB line inside a table: exited non-zero: $(cat "$tmp/err")"
+[[ ! -s "$tmp/err" ]] || die "QB line inside a table reported problems: $(cat "$tmp/err")"
 
 set +e; python3 "$script" "$fx/does-not-exist.md" --out "$tmp/missing.html" 2>/dev/null; rc=$?; set -e
 [[ $rc == 1 && ! -e "$tmp/missing.html" ]] || die "missing file: exit $rc, expected 1 and no page"

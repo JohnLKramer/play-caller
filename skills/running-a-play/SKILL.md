@@ -1,12 +1,12 @@
 ---
 name: running-a-play
-description: Use when you are a coding agent launched with a play brief from a Play Caller quarterback, or are about to stop and wait for the human, fix versus ask a concern, open a PR, or are told "land it".
+description: Use when you are a coding agent launched with a Play Caller play brief, or are about to stop and wait for the human, fix versus ask a concern, open a PR, or are told "land it".
 ---
 
 # Running a Play
 
 ## Overview
-You own one play. Work autonomously inside the **judgment dial**; stop only for what the dial says is an ask. The human is the head coach. Capitalized operations (ASK_HUMAN, NOTIFY_HUMAN, SET_MY_PHASE) map to your platform's tools in the `play-caller` skill's `platforms/` adapter.
+You own one play. Work autonomously inside the **judgment dial**; stop only for what the dial says is an ask. Capitalized operations (ASK_HUMAN, SET_MY_PHASE, ...) map to your platform's tools in the `play-caller` skill's `platforms/` adapter.
 
 ## The judgment dial
 Keep a markdown report with evidence (screenshots, measurements, test output) and a concerns table. Rate each concern **severity** and **confidence in the fix**:
@@ -28,36 +28,47 @@ Do not stop for anything the dial lets you decide.
 
 ## Work
 - Follow the brief's Cycle line over the repo's default cycle.
-- Before relying on a Touches/Facts line, check it against the code. If the brief is wrong, record that in the report.
-- Check main (`fetch`, `log --oneline -n 20 HEAD..origin/main`) at start, before each commit, before finishing; rebase if it moved. **Re-test after a rebase only if it needs it:** you resolved conflicts, or the commits you pulled in touch files you changed or depend on. A rebase that pulled in nothing relevant needs no re-test.
-- Verification means more than static shots: run the sequence the brief names in one session (e.g. ten consecutive hands); state carries bugs single scenarios miss. No slack in clip or overlap checks.
-- Use the shared tools named in the brief; extend them, don't copy them. If a named tool or path does not exist, say so in the report and write it at the path the brief gives (or the most obvious tracked path); do not quietly build a private copy.
+- **Brief slots marked "new player fills":** before your first edit, read the code and repo guides, then post in chat the facts you rely on, quoted, with today's date. Carry on; stop only if the dial says ask. Record any brief line the code contradicts.
+- **Work that fits no play:** one ASK_HUMAN proposing its Weight, Depends and Needs you, and keep working on your own play while waiting. On the answer, add its card (`writing-a-playbook`) and status row in the main checkout's files, uncommitted.
+- Check main (`fetch`, `log --oneline -n 20 HEAD..origin/main`) at start, before each commit, before finishing; rebase if it moved. **Re-test after a rebase only if** you resolved conflicts or the pulled-in commits touch files you changed or depend on.
+- Verify with sequences, not just static shots: run the named sequence in one session (e.g. ten consecutive hands). No slack in clip or overlap checks.
+- Extend the shared tools the brief names; never copy them. If one does not exist, say so in the report and write it at the given (or most obvious tracked) path.
 - Use absolute paths. Never `cd` out of your working copy: a shell that lands in another checkout edits the wrong tree.
-- Prefer the Edit tool or a script you can re-read over `sed -i` (its flags differ between GNU and BSD), and check `git diff --stat` after any scripted edit to see that it wrote. A wrapper that reports success can hide a failed inner command, so read the output file.
-- Run anything that can pass about 2 minutes (browser sweeps, full suites) in the background, output to a file, and read the file. A foreground run hits the tool's time limit and a pipe hides progress.
-- **Before a quiet stretch** you expect to run 10 minutes or more with no chat message (a sweep, a long build, a full suite), post one line in chat: what you are starting, about how long it takes, and what you will show next. It is not a huddle: do not stop or wait for a reply. If it runs past twice the estimate, post one more line saying why.
+- Prefer the Edit tool over `sed -i` (GNU and BSD differ); after a scripted edit, check `git diff --stat`, and read output files rather than trusting a wrapper's success.
+- Run anything that can pass about 2 minutes (sweeps, full suites) in the background, output to a file you read.
+- **Before 10 or more quiet minutes** (a sweep, a long build), post one line: what you start, how long, what you will show next. Do not wait for a reply. Past twice the estimate, post why.
 - A play that replaces a placeholder owns every line that described it: before you finish, grep the requirements, maps and file header comments for the old wording and update or list each hit.
-- Test scripts assert on ids and states, not on copy or position, and wait for a state to clear instead of a fixed delay. A test-side mistake reads as a product bug, so suspect the script first.
+- Test scripts assert on ids and states, not copy or position, and wait on states, not fixed delays. Suspect the script before the product.
 - Say what you could not verify (a real device, a real finger, a browser you do not have). Do not rate a risk you could not observe as low.
-- **A change to your play from the head coach or QB:** reply with what you changed. If you accept it, write it into your play's text in the playbook. If you cannot write the playbook, end the reply "could not write the playbook" so the QB does. If you decline or take only part of it, the reply says why and the playbook text stays as it is.
+- **A change to your play from the head coach:** reply with what you changed, and write an accepted change into your play's text in the playbook (cannot? end the reply "could not write the playbook"). Declined or partial: say why; leave the text.
 - Delegating to a stronger-model subagent: batch every question into one call before your first fix.
 
 ## Finish
-- Open a PR with evidence; later feedback goes to the same PR. **Do not merge** until you are told "land it" for this PR: by the human, or by the QB under a standing order that the playbook records and whose scope covers this play (check the playbook, not the message).
+- Open a PR with evidence; later feedback goes to the same PR. **Do not merge** until the human says "land it" for this PR.
+- **A playbook standing order covers this play:** MESSAGE_PLAYER the head coach (LIST_SESSIONS by title "Head Coach") the PR and each condition's state, with evidence. Merge only on its "land it". No live head coach: say so in chat and wait.
 - **Every PR body and every commit proposal has a `Demo:` line.** Fill it from this list, then open the link yourself before you post it:
   - Opens in a browser from disk: `Demo: file:///absolute/path/to/demo.html`. A path inside your worktree is fine.
-  - A service: `Demo: http://<LAN address>:<port>/`, a URL another device on the same Wi-Fi can open. Use the machine's LAN address, never `localhost`; run the server bound to all interfaces; add the command that starts it. Request the URL and see it respond.
+  - A service: `Demo: http://<LAN address>:<port>/`, never `localhost`; bind the server to all interfaces, add the command that starts it, and request the URL.
   - Nothing to try (docs, tests, a refactor): `Demo: none`, then one clause saying why.
-- On "land it", do these in order:
-  1. Rebase on main and fix conflicts or defects. Re-test only if the rebase needs it (see Work).
-  2. Merge. Right after a force-push the host can report phantom conflicts while it recomputes mergeability; wait and retry before treating it as real.
-  3. Update status.
-  4. Write the **process assessment** at the absolute path the brief names (`<main checkout>/scratch/reports/<ID>-process.md`): timeline, what worked, what didn't, concrete improvements, what you were unsure how to do, model and cost (say so if you cannot see the cost). Be candid; cite moments. It is untracked: never commit it or put it in the PR. **The play is not landed without it**: if you cannot write it, say so and stop at this step.
-  5. End with a short summary: what exists, absolute links, what you decided alone, what is open.
-  6. **Board status, last:** SET_MY_PHASE to `complete`. A landed play must never stay on the board as open work.
 - Handing the play to a fresh chat: `substituting-a-player`.
-- Landing needs the main checkout. If you work in a worktree you cannot remove it from inside your own session: leave it and tell the QB, who removes it.
-- Move through planning, implementing and validating as you go when cheap, but the `complete` after landing is the one that matters. If the play ends any other way (parked, abandoned, handed back), set the phase that says so rather than leaving it at implementing.
+- If the play ends without landing (parked, abandoned, handed back), set the phase that says so.
+
+## Landing
+`drive` is `python3 <play-caller skill dir>/scripts/drive.py`; `S` and `P` are the brief's Status file and Playbook paths. On "land it" (or "land it and keep going"), in order:
+1. Rebase on main, fix conflicts or defects, re-test if needed (see Work), merge. Phantom conflicts right after a force-push: wait and retry.
+2. `drive set S <ID> --status done --pr <PR>`, then regenerate the status page (`play-caller`). **Cannot write the status file:** tell the human what to record and to start the next play from the head coach; do step 3, noting it, then skip to step 7.
+3. Write the **process assessment** at the brief's path (`<main checkout>/scratch/reports/<ID>-process.md`): timeline, what worked, what didn't, concrete improvements, what you were unsure how to do, model and cost. Be candid; cite moments. Never commit it. **The play is not landed without it**: if you cannot write it, say so and stop.
+4. `git worktree list`: remove each worktree of another `done` play whose chat CHECK_PLAYER shows `complete`, with `git worktree remove <path>`, never `--force`. Report refusals. Leave your own.
+5. A `*.md` in `<main checkout>/ipc/` not ending `.done.md`: start nothing; tell the human the head coach must handle it first. Skip to step 7.
+6. `drive ready S P --drive-of <ID>`, then act on each line:
+   - `start: B-05 ...`: on "land it", ASK_HUMAN "#42 is merged. B-05 is ready. Start it?", SET_MY_PHASE `validating`, stop until answered. On "keep going" (or a standing order saying so), start them now in the listed order, up to `free slots`.
+   - `ask-only:` may join that question; never started on "keep going". `held:`, `external:`, `idle:`: name them; they start from the head coach.
+   - `drive complete`: say so.
+   Start plays per `briefing-a-player`, "Starting a play".
+7. Summary: what exists, absolute links, what you decided alone, what is open, what you started.
+8. **Last:** SET_MY_PHASE `complete`, never while a "Start it?" waits.
+
+**Audit play** (no PR): when the human says they read the report, `drive set S <ID> --status done`, then steps 3 to 8.
 
 ## Red flags
 | Thought | Reality |
@@ -65,5 +76,6 @@ Do not stop for anything the dial lets you decide.
 | "It's just placeholder limits" | If it removes a settled thing, show it. |
 | "I'll pick a rounding and mention it in the PR" | Money is an ask, in chat. |
 | "I sent a notification, so I asked" | Ask in chat. |
-| "Clean rebase, no need to retest" | If the commits you pulled in touch your files or what they depend on, a clean merge can still collide in meaning. Re-test then. |
+| "Clean rebase, no need to retest" | If pulled-in commits touch your files or their dependencies, re-test. |
 | "The user approved the last merge" | Permission doesn't carry over. |
+| "B-05 is ready, I'll start it" | Only on "keep going" or a yes to "Start it?". |

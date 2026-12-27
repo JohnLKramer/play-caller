@@ -12,14 +12,14 @@ Apply this to Codex sessions, subagents, relaunches, and handoffs. Resolve the m
 ## Claude
 Use Sonnet by default, Opus for the upgrade triggers below, and Fable or Haiku only when the human names it. Set the model explicitly on every spawn.
 
-**Default: a mid-tier session.** Sonnet handles measuring, research, logic with tests, copy, audit synthesis, rebases and merges, and the QB itself.
+**Default: a mid-tier session.** Sonnet handles measuring, research, logic with tests, copy, audit synthesis, rebases and merges, and the head coach itself.
 
 ### Upgrade triggers (any one)
 1. **Visual or taste work with no options step after it:** look decisions, layout, sprites, colors, zone maps, anything judged by eye. Mid is weak here, and rework costs more than the upgrade.
 2. **Hard to get right, hard to catch later:** ambiguous requirements, subtle cross-file design, or logic where a wrong answer still passes the tests.
 3. **Mid already failed it once:** if a play needed rework on mid, run the retry on the strongest model.
 
-`Weight` (`light | standard | heavy`) sets how much effort to give a play, not which model. A heavy play with no trigger stays on mid. A play's own `Model:` line, when it has one, is an earlier decision by the human or QB and wins over the triggers.
+`Weight` (`light | standard | heavy`) sets how much effort to give a play, not which model. A heavy play with no trigger stays on mid. A play's own `Model:` line, when it has one, is an earlier decision and wins over the triggers.
 
 ### Pick the shape by how much of the play needs the upgrade
 - **A few spots (roughly under half) that can be handed off cleanly:** run a mid session. It delegates each hard spot to a strongest-model subagent with a short brief, then integrates the result.
